@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Casos de growth · trii</title>
+<style>
+/* Suizo simplificado · verde bosque · A4 */
+@page { size: A4; margin: 16mm; }
+:root{
+  --ink:#121614; --body:#2a302c; --muted:#6b736e; --line:#d9dfdb; --hair:#e9eeea;
+  --g900:#0b3b2a; --g700:#11633f; --g500:#1f9d5c; --g100:#eaf4ee; --g50:#f5faf7;
+}
+*{box-sizing:border-box}
+html,body{background:#fff}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--body);font-size:9.6pt;line-height:1.5;margin:0 auto;max-width:800px;padding:0 16px;-webkit-font-smoothing:antialiased}
+@media print{body{padding:0;max-width:none}}
+b,strong{color:var(--ink);font-weight:600}
+
+/* Portada */
+.cover{display:grid;grid-template-columns:1fr;gap:0;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--ink)}
+.meta{display:flex;justify-content:space-between;font-size:7.6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:3px solid var(--g700);padding-top:6px;margin-bottom:22px}
+.meta span:first-child{color:var(--g700);font-weight:600}
+h1{font-size:23pt;line-height:1.08;letter-spacing:-.022em;font-weight:500;color:var(--ink);margin:0 0 10px;max-width:92%}
+h1 em{font-style:normal;color:var(--g700)}
+.lede{font-size:11pt;line-height:1.45;color:var(--body);max-width:88%;margin:0 0 6px;font-weight:300}
+.byline{font-size:8pt;color:var(--muted);margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.kpis div{padding:9px 10px 0 0;border-right:1px solid var(--hair);margin-right:10px}
+.kpis div:last-child{border-right:0}
+.kpis b{display:block;font-size:17pt;font-weight:400;letter-spacing:-.02em;color:var(--g700);line-height:1.05}
+.kpis span{display:block;font-size:7.6pt;line-height:1.35;color:var(--muted);margin-top:4px}
+
+/* Secciones en grilla 1/4 – 3/4 */
+section{display:grid;grid-template-columns:22% 1fr;column-gap:18px;padding:12px 0;border-top:1px solid var(--hair)}
+section>h2{grid-column:1;margin:0;font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:600;line-height:1.4}
+section>h2 i{display:block;font-style:normal;font-size:15pt;letter-spacing:-.02em;color:var(--g500);font-weight:300;text-transform:none;margin-bottom:2px}
+section>.c{grid-column:2;min-width:0}
+.keep{break-inside:avoid}
+.brk{break-before:page}
+h3{font-size:9.8pt;color:var(--ink);margin:10px 0 4px;font-weight:600}
+h3:first-child{margin-top:0}
+p{margin:0 0 6px}
+ul,ol{margin:0 0 6px;padding-left:15px}
+li{margin-bottom:3px}
+li::marker{color:var(--g500)}
+code{font-family:Menlo,monospace;font-size:8pt;color:var(--g900);background:var(--g50);padding:0 3px}
+
+/* Tablas */
+table{width:100%;border-collapse:collapse;font-size:8.6pt;margin:2px 0 8px}
+th{text-align:left;font-weight:600;font-size:7.3pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink);padding:4px 8px 4px 0}
+td{border-bottom:1px solid var(--hair);padding:5px 8px 5px 0;vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+td.src{color:var(--muted);font-size:7.6pt}
+.hyp td:first-child{width:28px;color:var(--g700);font-weight:600}
+
+/* Bloques */
+.callout{border-left:2px solid var(--g700);background:var(--g50);padding:8px 12px;margin:4px 0 8px}
+.callout p:last-child{margin:0}
+.quote{font-size:10.5pt;line-height:1.4;color:var(--g900);font-weight:300;border-left:2px solid var(--g500);padding-left:10px;margin:6px 0 8px}
+.quote small{display:block;font-size:7.6pt;color:var(--muted);margin-top:3px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink);margin:2px 0 8px}
+.steps div{padding:7px 10px 0 0;font-size:8.4pt;line-height:1.4}
+.steps b{display:block;font-size:7.3pt;letter-spacing:.08em;text-transform:uppercase;color:var(--g700);margin-bottom:2px}
+.funnel{margin:4px 0 8px}
+.funnel .row{display:grid;grid-template-columns:38% 1fr 54px;align-items:center;gap:8px;font-size:8.4pt;padding:2px 0}
+.funnel .bar{height:9px;background:var(--g100)}
+.funnel .bar i{display:block;height:100%;background:var(--g700)}
+.funnel .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.note{font-size:7.8pt;color:var(--muted)}
+.tag{display:inline-block;font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--g700);border:1px solid var(--g500);padding:0 4px;margin-right:4px}
+.foot{font-size:7.4pt;color:var(--muted);border-top:1px solid var(--ink);padding-top:6px;margin-top:14px}
+@media (max-width:640px){section{grid-template-columns:1fr}section>.c{grid-column:1}.kpis,.steps{grid-template-columns:1fr 1fr}}
+
+/* Figuras */
+figure{margin:6px 0 10px;break-inside:avoid}
+figure img{display:block;width:100%;border:1px solid var(--line)}
+figcaption{font-size:7.6pt;color:var(--muted);margin-top:4px}
+.fig2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fig-small img{max-width:40%}
+.fig3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.fig3 figure,.fig2 figure{margin:0 0 6px}
+.gal-title{font-size:7.3pt;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin:8px 0 4px;font-weight:600}
+
+section.wide{grid-template-columns:1fr}
+section.wide>h2{margin-bottom:8px}
+section.wide>.c{grid-column:1}
+section.wide>h2 i{display:inline;margin-right:8px}
+tr,figure,.funnel{break-inside:avoid}
+h3{break-after:avoid}
+
+/* ---- Capa web ---- */
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{max-width:none;padding:0;font-size:10.5pt;background:#fff}
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1120px;margin:0 auto;padding:12px 16px 0;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px}
+.brand{font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:10px}
+.brand b{color:var(--g700)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs button{font:inherit;font-size:9pt;border:0;background:none;padding:8px 12px 10px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button span{color:var(--g500);margin-right:6px;font-variant-numeric:tabular-nums}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--g700);font-weight:600}
+.tabs button:hover{color:var(--ink)}
+.progress{height:2px;background:var(--g700);width:0;transition:width .1s linear}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 64px;display:grid;grid-template-columns:200px minmax(0,800px);gap:40px;justify-content:center}
+.toc{position:sticky;top:110px;align-self:start;font-size:8.4pt;max-height:calc(100vh - 130px);overflow:auto}
+.toc p{font-size:7.3pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 0 4px 10px;border-left:1px solid var(--line);line-height:1.35}
+.toc a i{font-style:normal;color:var(--g500);margin-right:6px}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left:2px solid var(--g700);padding-left:9px;font-weight:600}
+.toc .tools{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.btn{font:inherit;font-size:8.2pt;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 10px;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--g700);color:var(--g700)}
+section{transition:background .3s}
+section h2{cursor:pointer}
+section.fold>.c{display:none}
+section.fold>h2::after{content:" +";color:var(--g500)}
+figure img{cursor:zoom-in}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:28px;border-top:1px solid var(--ink);padding-top:14px}
+.next button{font:inherit;border:0;background:none;cursor:pointer;color:var(--g700);font-size:10pt;padding:0;text-align:left}
+.next button small{display:block;color:var(--muted);font-size:7.6pt;letter-spacing:.1em;text-transform:uppercase}
+.next button:last-child{text-align:right;margin-left:auto}
+.lb{position:fixed;inset:0;background:rgba(11,20,16,.9);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:88vh;border:0;background:#fff}
+.lb p{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#dfe9e3;font-size:9pt;margin:0;padding:0 16px}
+.kpis div,.steps div{transition:transform .2s}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}.brand{display:none}}
+@media (max-width:640px){body{font-size:10pt}h1{font-size:19pt;max-width:none}.lede{max-width:none}.fig3{grid-template-columns:1fr 1fr}}
+@media print{.bar,.toc,.next,.lb{display:none!important}.wrap{display:block;padding:0}article[hidden]{display:block!important}section.fold>.c{display:block}article+article{break-before:page}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand"><b>Juan Miguel</b> · Casos de growth para trii</div>
+    <nav class="tabs" role="tablist"></nav>
+  </div>
+  <div class="progress"></div>
+</header>
+<div class="wrap">
+  <aside class="toc">
+    <p>En este caso</p>
+    <nav id="toc"></nav>
+    <div class="tools">
+      <button class="btn" id="fold">Contraer secciones</button>
+      <button class="btn" onclick="window.print()">Imprimir o guardar PDF</button>
+    </div>
+  </aside>
+  <main>
+<article class="caso" id="caso1" data-label="1000% Ads" hidden>
+
+<header class="cover">
+  <div class="meta"><span>Caso 1 de 3 · 1000% Ads</span><span>Growth Analyst – Perú · trii</span></div>
+  <h1>Un David contra Goliat: la plataforma se usó; lo que no logré fue <em>pagar su crecimiento</em>.</h1>
+  <p class="lede">1000% Ads fue mi propio producto: una plataforma peruana para encontrar los anuncios que están funcionando en cada rubro y convertirlos en un plan de campaña con IA. Nació de lo que aprendí apoyando a Apunta la Placa y de observar comunidades de marketing en Skool y Facebook. Hice investigación, producto, marca, gamificación, contenido, adquisición, medición, cobros y operación. Este es el caso completo, con el fracaso incluido y lo que haría distinto.</p>
+  <p class="byline">Juan Miguel · Fundador: producto y growth · Perú, julio a noviembre de 2026</p>
+  <div class="kpis">
+    <div><b>1.7 min</b><span>mediana desde el registro hasta la primera búsqueda; 15 de 19 buscaron en menos de 5 minutos</span></div>
+    <div><b>~30</b><span>personas usaron la plataforma en 33 días: unas 50 búsquedas con IA, 22 planes de campaña y 33 anuncios guardados</span></div>
+    <div><b>US$&nbsp;3.68</b><span>costó la IA de 3,066 llamadas: el producto era barato de operar</span></div>
+    <div><b>3</b><span>cuentas Pro cobradas por Yape; al pausar devolví el dinero: el cuello de botella fue la adquisición, no el producto</span></div>
+  </div>
+</header>
+
+<section id="caso1-s1">
+  <h2><i>01</i>De dónde nace</h2>
+  <div class="c">
+    <p>1000% Ads no salió de la nada. Hace unos dos meses, entre septiembre y octubre de 2026, apoyé en estrategia a <b>Apunta la Placa</b> (caso 2). Ahí vi cómo una comunidad, unos niveles y un cobro por WhatsApp hacían que un producto puntual tuviera vida. Con esos aprendizajes pequeños quise construir mi propio producto, y antes de hacerlo observé dónde se juntaba mi público:</p>
+    <table>
+      <thead><tr><th style="width:24%">Referencia</th><th>Qué observé</th><th style="width:30%">Qué tomé</th></tr></thead>
+      <tbody>
+        <tr><td><b>Apunta la Placa</b></td><td>Comunidad tipo Skool dentro del producto, 10 niveles con ranking, cursos y cobro manual por WhatsApp con Yape.</td><td>Registro gratis, cobro local y gamificación.</td></tr>
+        <tr><td><b>Comunidades en Skool</b></td><td>Comunidades gratuitas de copywriting y Meta Ads con miles de miembros (una colombiana pasa los 20 mil creadores).</td><td>Hay demanda por aprender y por pertenecer.</td></tr>
+        <tr><td><b>Grupos de Facebook</b></td><td>Emprendedores y anunciantes preguntando cada día por qué no les funcionan sus anuncios.</td><td>El dolor y su lenguaje: activación y preocupación había.</td></tr>
+        <tr><td><b>Duolingo</b></td><td>Lecciones cortas, retos, vidas, XP y rachas para volver todos los días.</td><td>El formato de aprendizaje (sección 07).</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><p><b>La conclusión que guió todo:</b> el interés y la preocupación ya existían; la pregunta de growth era <b>cómo adquirir a esa gente y llevarla a pagar</b>.</p></div>
+  </div>
+</section>
+
+<section id="caso1-s2">
+  <h2><i>02</i>David contra Goliat</h2>
+  <div class="c">
+    <p>Sabíamos que el terreno era de gigantes. <b>Goliat:</b> herramientas globales como Foreplay, con equipo, capital y años de producto; la Biblioteca de Anuncios de Meta, que es gratis; y los gurús que venden cursos de Meta Ads con presupuestos grandes de pauta. <b>David:</b> una persona, presupuesto mínimo y cuatro ventajas que los grandes no cuidan: Perú, español neutro, cobro con Yape o por WhatsApp y precio en soles.</p>
+    <p>Fui product owner y equipo de growth a la vez, con Scrum en Notion y sprints semanales: <b>434 commits</b>, <b>100 migraciones</b> de base de datos y 8 funciones de servidor entre el 14 de octubre y el 23 de noviembre, construido con IA (Claude Code) sobre Vercel, Supabase y n8n. Antes de eso, la tienda de cursos de Meta Ads no había vendido (0 compras en dos semanas en Hotmart): el pequeño anunciante no quería más teoría, quería saber qué anuncio hacer mañana.</p>
+  </div>
+</section>
+
+<section id="caso1-s3">
+  <h2><i>03</i>Investigar antes de construir</h2>
+  <div class="c">
+    <p>Hice unas <b>20 investigaciones</b>. Las que más cambiaron el producto:</p>
+    <table>
+      <thead><tr><th style="width:30%">Investigación</th><th>Qué encontré y qué cambió</th></tr></thead>
+      <tbody>
+        <tr><td>Anuncios de cursos en Perú</td><td>El 35&nbsp;% habla de «Meta cambió» y solo el 3&nbsp;% del mensaje; el 74&nbsp;% de los estáticos pasa los 30 días. → Posicionarme en lo que funciona, no en la teoría.</td></tr>
+        <tr><td>Voz del público en YouTube</td><td>1,521 comentarios para sacar los dolores con las palabras del cliente. → Copys y onboarding en su lenguaje.</td></tr>
+        <tr><td>Foreplay y ViralSpy</td><td>Ingeniería inversa de biblioteca, briefs y menú Descubrir / Crear / Seguir. → La estructura de la plataforma y 73 formatos de anuncio.</td></tr>
+        <tr><td>Puntaje de anuncios</td><td>Sin la cuenta del anunciante no hay métricas de Meta. → Un puntaje público propio (sección 05).</td></tr>
+        <tr><td>Psicología y oferta</td><td>ICP, niveles de conciencia, mensaje madre, Hormozi y Porter. → Planes por funciones y ofertas en el momento de valor.</td></tr>
+        <tr><td>Mercado LATAM</td><td>La palabra clave madre es «biblioteca de anuncios» y Colombia es el siguiente mercado.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="caso1-s4" class="wide brk">
+  <h2><i>04</i>El producto</h2>
+  <div class="c">
+    <figure><img src="img/g-buscador-res.jpg" alt="Buscador IA"><figcaption><b>Buscador IA.</b> La persona escribe qué vende, aprueba las búsquedas que propone la IA y recibe los anuncios peruanos que más tiempo llevan activos, con puntaje de 0 a 100 y un plan de acción.</figcaption></figure>
+    <p class="gal-title">Galería de anuncios y análisis</p>
+    <div class="fig3">
+      <figure><img src="img/g-nichos.jpg" alt="Nichos ganadores"><figcaption>Nichos ganadores: top 50 por rubro.</figcaption></figure>
+      <figure><img src="img/b-descubrir.jpg" alt="Estructuras virales"><figcaption>12 estructuras virales con ejemplos reales de Perú.</figcaption></figure>
+      <figure><img src="img/b-ficha.jpg" alt="Ficha de formato"><figcaption>Ficha de formato: pasos, gancho y por qué funciona.</figcaption></figure>
+    </div>
+    <p class="gal-title">Crear y seguir a la competencia</p>
+    <div class="fig3">
+      <figure><img src="img/b-brief.jpg" alt="Brief"><figcaption>Brief con Mil: plan de campaña, mensaje y creativos.</figcaption></figure>
+      <figure><img src="img/b-mimarca.jpg" alt="Mi marca"><figcaption>Mi marca: la IA lee la web o un PDF y arma la ficha.</figcaption></figure>
+      <figure><img src="img/a-monitor.jpg" alt="Monitor de competencia"><figcaption>Monitor: qué lanzó, qué sostuvo y qué apagó la competencia.</figcaption></figure>
+    </div>
+    <p class="gal-title">Guardar, comunidad y aprender</p>
+    <div class="fig3">
+      <figure><img src="img/b-biblioteca.jpg" alt="Biblioteca"><figcaption>Biblioteca y tableros de anuncios guardados.</figcaption></figure>
+      <figure><img src="img/g-comunidad.jpg" alt="Comunidad"><figcaption>Comunidad: lo que guardan todos, por formato y nivel.</figcaption></figure>
+      <figure><img src="img/b-programa.jpg" alt="Programa"><figcaption>Programa Escalado Meta Ads: 14 módulos en video.</figcaption></figure>
+    </div>
+    <table>
+      <thead><tr><th style="width:16%">Trabajo</th><th>Qué construí</th></tr></thead>
+      <tbody>
+        <tr><td><b>Descubrir</b></td><td>Buscador IA en 4 capas (copy, anunciante, empresas y Google), Explorar estilo galería, Nichos ganadores, 73 formatos en 12 familias, banco de hooks y un censo de 100 marcas (2,443 anuncios).</td></tr>
+        <tr><td><b>Analizar</b></td><td>Puntaje propio, análisis con IA, 355 transcripciones de video y un análisis en lienzo: gancho, desarrollo, valor, re-gancho y llamada a la acción, con el ritmo del video medido.</td></tr>
+        <tr><td><b>Crear</b></td><td>Briefs con entrevista de Mil, modo réplica (la IA ve y escucha el anuncio de referencia), storyboard por segundo y «Arma tu anuncio en 3 preguntas».</td></tr>
+        <tr><td><b>Seguir</b></td><td>Monitor y ranking de impresiones de la competencia, CRM de anuncios y conexión con la cuenta de Meta en solo lectura.</td></tr>
+        <tr><td><b>Integrar</b></td><td>Extensión de Chrome para guardar desde la Biblioteca de Meta y un conector para usar la plataforma desde Claude o ChatGPT.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="caso1-s5">
+  <h2><i>05</i>Automatizaciones y algoritmos</h2>
+  <div class="c">
+    <p>Para que una sola persona pudiera operar todo, la plataforma trabajaba sola la mayor parte del tiempo:</p>
+    <table>
+      <thead><tr><th style="width:24%">Pieza</th><th>Cómo funcionaba</th></tr></thead>
+      <tbody>
+        <tr><td><b>Cosecha semanal</b></td><td>Cada lunes a la 1 a.&nbsp;m. traía anuncios activos de Perú por rubro y la primera página de las 50 marcas con más anuncios, ordenada por impresiones. Así se juntaron <b>20,742 anuncios de 6,957 páginas en 25 rubros</b>.</td></tr>
+        <tr><td><b>Puntaje de 0 a 100</b></td><td>En Perú, Meta no muestra resultados de la competencia, así que usé señales públicas: hasta 50 puntos por días activo (un anuncio que sigue pagado es uno que funciona), 30 por número de versiones y 20 por su puesto en impresiones dentro de la marca. Con eso salían 500 destacados por semana, con tope por rubro y por página para que no dominara una sola marca.</td></tr>
+        <tr><td><b>Puesto del anuncio</b></td><td>Historial de 60 días del puesto de cada anuncio en su marca: «Sube», «Fijo arriba» o «Cae». Era lo que nos faltaba frente a Foreplay.</td></tr>
+        <tr><td><b>IA con aprobación</b></td><td>La IA proponía las búsquedas y la persona las aprobaba antes de gastar. Transcribía videos, analizaba la estructura y armaba el brief con los anuncios reales del rubro.</td></tr>
+        <tr><td><b>Cobro y seguimiento</b></td><td>Pedido → mensaje por WhatsApp con el monto → captura del Yape → confirmación humana en el CRM → acceso. Recordatorios por hora de pedidos abiertos y de ofertas, con n8n y correo.</td></tr>
+        <tr><td><b>Operación</b></td><td>Alertas por Telegram de errores, IA y pagos; registro de 24 incidencias con análisis de cinco porqués; respaldo diario automático; Scrum en Notion.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Consideración clave: todo se diseñó para no depender de datos privados de Meta y para no tocar datos personales más allá de lo declarado (sección 12).</p>
+  </div>
+</section>
+
+<section id="caso1-s6">
+  <h2><i>06</i>La plataforma se usaba</h2>
+  <div class="c">
+    <p>Al inicio, lo que veía en el CRM interno era alentador. Entre el 20 de octubre y el 22 de noviembre, sin contar mi cuenta:</p>
+    <table>
+      <tbody>
+        <tr><td style="width:44%">Contactos en el CRM / pruebas de 7 días activadas</td><td class="n">36 / 31</td></tr>
+        <tr><td>Personas que entraron a la plataforma</td><td class="n">~30</td></tr>
+        <tr><td>Búsquedas con IA (de unas 20 personas)</td><td class="n">~50</td></tr>
+        <tr><td>Planes de campaña (briefs) generados</td><td class="n">22, de 9 personas</td></tr>
+        <tr><td>Anuncios guardados en tableros</td><td class="n">33, de 9 personas</td></tr>
+        <tr><td>Personas que volvieron otro día</td><td class="n">7 de ~30</td></tr>
+      </tbody>
+    </table>
+    <p><b>Muchos usos distintos:</b> zapatillas, cargadores, aspiradoras para auto, clases de boxeo, asesoría legal, alojamiento, educación y cripto. El buscador servía para cualquier rubro, que era justo la promesa. El CRM lo usaba para ver a cada persona en un tablero por etapa, con su historial, sus búsquedas y sus mensajes de WhatsApp en una sola ficha.</p>
+    <p><b>Lo que pasó:</b> el uso era real, pero corto. La mayoría hizo una o dos búsquedas el primer día y no regresó. Con este volumen, cada persona importaba, y por eso las seguí una por una.</p>
+  </div>
+</section>
+
+<section id="caso1-s7">
+  <h2><i>07</i>Gamificación y aprendizaje: el Duolingo de los anuncios</h2>
+  <div class="c">
+    <p>Esta fue la apuesta más importante. No quería solo comunidad: quería que la gente <b>se retara a sí misma</b> para mejorar sus anuncios y que volviera por eso, como en Duolingo. De Apunta la Placa tomé los niveles y el ranking; de Duolingo, el formato.</p>
+    <ul>
+      <li><b>Aprende:</b> 3 niveles por 3 ejes (cuenta, escalado y creativo), 79 lecciones y unos 800 pasos interactivos de 13 tipos (ordenar, emparejar, detectar el error, estimar, calculadora). Cada unidad cerraba con un «jefe» de tres vidas, con XP y un banco de 224 retos. Un diagnóstico inicial ubicaba a la persona en su nivel. El nivel principiante era gratis.</li>
+      <li><b>El juego del 1000%:</b> reemplazó a «Primeros pasos». Cada acción que acercaba a vender sumaba porcentaje hasta 1000&nbsp;%, con ramas, llaves y premios en 3D y un siguiente paso siempre visible.</li>
+      <li><b>Programas y kits:</b> Escalado Meta Ads y Estructura Creativa (14 módulos cada uno, con 42 prompts) y 9 kits digitales. El curso suelto no vendía; como parte del plan Pro daba una razón para pagar.</li>
+    </ul>
+    <figure class="fig-small"><img src="img/juego.jpg" alt="Piezas 3D del juego"><figcaption>Piezas 3D del juego: monedas, cofre, llave, trofeo y Mil.</figcaption></figure>
+    <h3>Nos chocamos muy rápido</h3>
+    <ul>
+      <li><b>El dato:</b> en todo el periodo hubo <b>un solo diagnóstico y una sola lección completada</b>. Construí 79 lecciones para un público que todavía no había vuelto ni una segunda vez.</li>
+      <li><b>Por qué:</b> la gente llegaba con un trabajo urgente («qué anuncio hago mañana»), no con ganas de estudiar. Duolingo funciona porque ya tiene el hábito, notificaciones y una base enorme; el aprendizaje retiene a quien ya volvió, pero no hace que alguien vuelva.</li>
+      <li><b>Lo que sí funcionó:</b> Mil y el tono de juego en la adquisición. El anuncio con Mil (mil-quest) fue el mejor de la campaña: 2.5&nbsp;% de CTR y registros a US$&nbsp;0.85, frente a US$&nbsp;3.3 o más de los demás.</li>
+      <li><b>Lo que haría distinto:</b> poner el reto dentro del trabajo urgente (una misión de 3 minutos sobre el anuncio que acaba de buscar) y medir primero si eso trae a la gente de vuelta, antes de construir el resto del contenido.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="caso1-s8">
+  <h2><i>08</i>Marca y Mil</h2>
+  <div class="c">
+    <p>La marca pasó por tres versiones en un mes: v1 (crema y rojo), v2 (negro, crema y naranja) y v3, cerrada el 20 de octubre (cian, logo tipográfico y manual de 14 páginas con tokens de diseño). Sobre esa base desarrollé a <b>Mil</b>, un personaje 3D hecho en Blender, con voz y música originales, como cara del negocio.</p>
+    <div class="fig2">
+      <figure><img src="img/bienvenida-pro.jpg" alt="Video de bienvenida Pro con Mil"><figcaption>Video de bienvenida por plan, con la voz de Mil.</figcaption></figure>
+      <figure><img src="img/correo-hero.jpg" alt="Correo con Mil"><figcaption>Mil en los correos: pedido abierto.</figcaption></figure>
+    </div>
+    <ul>
+      <li><b>Bajar el miedo:</b> el pequeño anunciante siente que Meta Ads es complicado y caro. Un personaje curioso que «busca por ti» hace que la herramienta se sienta cercana.</li>
+      <li><b>Diferenciarse de Goliat:</b> las herramientas de la categoría son tablas frías en inglés.</li>
+      <li><b>Una sola cara en todo el recorrido:</b> anuncios, orgánico, primera búsqueda, esperas («Mil está buscando»), correos, videos de bienvenida y el juego.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="caso1-s9">
+  <h2><i>09</i>Motor de adquisición</h2>
+  <div class="c">
+    <p>Probé todos los canales a los que tenía acceso con muy poco presupuesto:</p>
+    <table>
+      <thead><tr><th style="width:17%">Canal</th><th>Qué hice</th><th style="width:33%">Resultado</th></tr></thead>
+      <tbody>
+        <tr><td><b>Meta Ads</b></td><td>Más de 23 anuncios finales (avatar, sin cara, demo, UGC, motion y VSL). Campañas de venta directa, de registro y por bloques «Espía» y «Producto», con reglas automáticas de apagado.</td><td>Registro a US$&nbsp;2.26 (mejor, US$&nbsp;0.85). El video de dolor retuvo el doble que el de herramienta (43&nbsp;% contra 22&nbsp;% de vistas de 3 s).</td></tr>
+        <tr><td><b>Orgánico</b></td><td>Serie «Marketing en dos minutos» (45 episodios), 7 sketches, serie «Día X de 60» y explicadores.</td><td>De 172 a 656 vistas por pieza en TikTok. Crecía, pero lento.</td></tr>
+        <tr><td><b>SEO y blog</b></td><td>Unos 120 artículos, auditoría con 441 palabras clave y rutina diaria.</td><td>De 1 a 71 clics y de 91 a 7,860 impresiones en 28 días.</td></tr>
+        <tr><td><b>Correo</b></td><td>Newsletter, 13 plantillas en 5 secuencias y prospección en frío a fundadores con prueba A/B.</td><td>Frío: 147 de 155 entregados, sin respuestas. Sin marca conocida, el frío no abre puertas.</td></tr>
+        <tr><td><b>Alianzas</b></td><td>Derivación recíproca con un estudio jurídico, con códigos de regalo.</td><td>Lista para lanzar; quedó pendiente al pausar.</td></tr>
+        <tr><td><b>Producto</b></td><td>Oferta de fundador, oferta de 24 horas, popup tras la primera generación con IA, landing corta y registro con Google.</td><td>Landing corta: 26&nbsp;% interactúa y 13&nbsp;% se registra.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="caso1-s10">
+  <h2><i>10</i>El último intento: un formulario que califica y cobra</h2>
+  <div class="c">
+    <p>Nuestro último punto de adquisición, lanzado el 14 de noviembre, fue un <b>formulario con lógica condicional</b> en forma de misión con Mil, como variante B frente a la landing corta. La idea: calificar a la persona y llevarla directo al pago, sin pasar por el portal vacío.</p>
+    <div class="steps">
+      <div><b>1 · Calificar</b>Seis preguntas (perfil, meta, dónde vende, inversión, freno y producto), con estrellas y monedas. Cada respuesta cambia lo que sigue.</div>
+      <div><b>2 · Mostrar valor</b>Tres anuncios reales de su rubro y un juego de «¿funciona o no?».</div>
+      <div><b>3 · Cofre</b>Con el correo, un plan de campaña hecho por la IA, visible en parte.</div>
+      <div><b>4 · Pagar</b>Nombre, WhatsApp y prueba de 3 días con tarjeta guardada; el cobro llegaba el día 4.</div>
+    </div>
+    <p><b>Qué pasó:</b> en los nueve días que estuvo activo antes de pausar, una persona completó el formulario (rubro moda) y nadie guardó su tarjeta. El volumen no alcanzó para comparar con la landing.</p>
+    <p><b>Qué aprendí:</b> pedir la tarjeta antes de que la persona viva el producto es una barrera alta en Perú, donde muchos pagan con Yape. Probaría el mismo flujo con pago por Yape al final de la prueba y con tráfico suficiente (unas 200 visitas por variante) antes de sacar conclusiones.</p>
+  </div>
+</section>
+
+<section id="caso1-s11" class="keep">
+  <h2><i>11</i>Medición y embudo</h2>
+  <div class="c">
+    <ul>
+      <li><b>Eventos de punta a punta</b> en la base, GA4 y el píxel, y <b>API de Conversiones de Meta</b> desde el servidor, con el ID del anuncio guardado al registrarse para saber qué anuncio trajo a cada persona.</li>
+      <li><b>Un tablero propio</b> que juntaba Meta, GA4 y la base, y una pestaña de activación en el CRM.</li>
+      <li><b>Seguimiento persona por persona:</b> así encontré que la landing mandaba a la gente a una página equivocada.</li>
+    </ul>
+    <p>Auditoría del 2 de noviembre (últimos 30 días, sin cuentas de prueba):</p>
+    <div class="funnel">
+      <div class="row"><span>Registros</span><div class="bar"><i style="width:100%"></i></div><span class="v">15</span></div>
+      <div class="row"><span>Hicieron al menos una búsqueda</span><div class="bar"><i style="width:53%"></i></div><span class="v">53&nbsp;%</span></div>
+      <div class="row"><span>Volvieron otro día</span><div class="bar"><i style="width:13%"></i></div><span class="v">13&nbsp;%</span></div>
+      <div class="row"><span>Intentaron pagar</span><div class="bar"><i style="width:27%"></i></div><span class="v">4</span></div>
+      <div class="row"><span>Pagaron</span><div class="bar"><i style="width:0%"></i></div><span class="v">0</span></div>
+    </div>
+    <p><b>La activación era rápida; el problema era el día 1.</b> Después de esta auditoría llegaron los primeros pagos: tres cuentas Pro por Yape (sección 12). También encontré fallas que frenaban el cobro (pagos con tarjeta sin confirmar, compras que no llegaban a Meta y un popup de pago antes del buscador) y las corregí antes de volver a prender la pauta.</p>
+  </div>
+</section>
+
+<section id="caso1-s12">
+  <h2><i>12</i>Monetización, datos y costos</h2>
+  <div class="c">
+    <h3>Iteraciones de precio y oferta</h3>
+    <table>
+      <thead><tr><th style="width:13%">Fecha</th><th style="width:34%">Qué cambié</th><th>Por qué y qué pasó</th></tr></thead>
+      <tbody>
+        <tr><td>Sep</td><td>Curso a US$&nbsp;17–47</td><td>No vendió. El problema era el formato, no el precio.</td></tr>
+        <tr><td>20 oct</td><td>Plan gratis + Pro S/&nbsp;29 + Agencia S/&nbsp;149</td><td>Bajar la barrera. Entraba gente, pero el valor no era claro.</td></tr>
+        <tr><td>21 oct</td><td>Créditos por semana y packs</td><td>Un motivo para volver cada lunes. Los créditos no se entendían y nadie pasó a comprar.</td></tr>
+        <tr><td>25 oct</td><td>Básico S/&nbsp;34, Pro S/&nbsp;79, Agencia S/&nbsp;199</td><td>Planes por funciones: mirar a otros, trabajar lo propio, gestionar clientes.</td></tr>
+        <tr><td>4 nov</td><td>Prueba de 7 días sin tarjeta, activada con correos y WhatsApp</td><td>Probar el plan completo con fecha límite. Se activaron 15 pruebas nuevas.</td></tr>
+        <tr><td>9 nov</td><td>Oferta de 24 horas y cierre al vencer</td><td>Urgencia en la primera sesión. Más intentos de pago.</td></tr>
+        <tr><td>14 nov</td><td>Prueba de 3 días con tarjeta, popup tras la generación con IA y formulario</td><td>Cobrar en el momento de valor. Hubo problemas con la tarjeta y algunas personas no pudieron pagar.</td></tr>
+        <tr><td>Nov</td><td>Cobro por Yape</td><td>Se cobraron <b>tres cuentas Pro</b> y la gente usó su primer mes. Al decidir la pausa devolví el dinero: no iba a cobrar por un servicio que no podía sostener.</td></tr>
+      </tbody>
+    </table>
+    <h3>Datos personales y legal</h3>
+    <p>Lo trabajé con una abogada de un estudio jurídico, sin costo, y los términos cambiaron unas 19 veces en tres semanas. La gran pregunta era qué datos podía usar para ofrecer otros servicios (rubro, búsquedas, marcas seguidas). Quedó así: cada finalidad declarada, mensajes comerciales solo a quien los aceptó, sin vender ni compartir datos, derechos ARCO según la Ley 29733, política de borrado para el permiso <code>ads_read</code> de Meta y Libro de Reclamaciones.</p>
+    <h3>Costos: de «todo gratis» a los límites</h3>
+    <p>La IA era barata (3,066 llamadas por US$&nbsp;3.68 y márgenes de 80&nbsp;% a 90&nbsp;%), pero lanzar en serio pedía unos US$&nbsp;62 fijos al mes antes de la pauta. El almacenamiento gratis llegó a 723 MB de 1 GB y desde unas 10 personas a la vez aparecían cuellos de botella: primero el cupo gratis de IA y después la base de datos. Las auditorías también encontraron problemas de seguridad que había que resolver antes de crecer. La cosecha diaria gastaba hasta 200 créditos por día y la pasé a semanal.</p>
+  </div>
+</section>
+
+<section id="caso1-s13">
+  <h2><i>13</i>Por qué lo pausé</h2>
+  <div class="c">
+    <ul>
+      <li><b>Adquisición más cara de lo esperado:</b> entre US$&nbsp;1 y US$&nbsp;2.26 por registro y unos US$&nbsp;15 por usuario activo. Con un modelo freemium y la activación por correos y WhatsApp yo esperaba que fuera mucho más barato.</li>
+      <li><b>El producto necesitaba mucha más comunicación.</b> La conclusión de los datos fue clara: hacía falta mucho más contenido para construir marca y explicar el producto. Lo estábamos haciendo, pero al costearlo vimos que la inversión en orgánico era alta y había que hacerlo de otra manera. Yo solo no podía cubrir contenido, producto, soporte y todas las aristas a la vez.</li>
+      <li><b>El punto de equilibrio pedía tiempo y caja:</b> unos 27 clientes, que con US$&nbsp;10 diarios de pauta llegaban hacia el quinto mes.</li>
+      <li><b>Construí más de lo que pude distribuir.</b> Contra Goliat, el David necesitaba foco, y yo abrí demasiados frentes. Ese fue mi error estratégico.</li>
+      <li><b>Los riesgos técnicos:</b> cuellos de botella desde unos 10 usuarios a la vez y problemas de seguridad por resolver. No quería que la plataforma se cayera con clientes que ya pagaban, y por eso devolví los tres pagos.</li>
+    </ul>
+    <p><b>Estado actual:</b> en pausa desde el 23 de noviembre, con todo respaldado. Para validar el modelo hacen falta dos o tres meses más de operación con presupuesto, los pivotes ya identificados, caja y un equipo más fuerte.</p>
+  </div>
+</section>
+
+<section id="caso1-s14">
+  <h2><i>14</i>Qué mejoraría</h2>
+  <div class="c">
+    <table>
+      <thead><tr><th style="width:30%">Lo que pasó</th><th>Lo que haría ahora</th></tr></thead>
+      <tbody>
+        <tr><td>Muchas funciones a la vez</td><td>Lanzar con el buscador y el brief, y poner el resto del esfuerzo en canales y contenido.</td></tr>
+        <tr><td>79 lecciones sin retención previa</td><td>Un reto corto dentro del trabajo urgente, medido por regreso al día 7.</td></tr>
+        <tr><td>Costo por registro como meta</td><td>Costo por usuario que vuelve como métrica principal.</td></tr>
+        <tr><td>Tarjeta antes del valor</td><td>Pago local (Yape) al final de la prueba y cobro probado con dinero real antes de la pauta.</td></tr>
+        <tr><td>Contenido hecho por una sola persona</td><td>Un sistema de contenido con presupuesto propio y creadores, medido por registros que vuelven, no por vistas.</td></tr>
+        <tr><td>Comunidad observada, no construida</td><td>Abrir la comunidad desde el día uno, como en Apunta la Placa, para que los usuarios se traigan entre ellos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="caso1-s15">
+  <h2><i>15</i>Aprendizaje constante</h2>
+  <div class="c">
+    <ol>
+      <li><b>Activación no es retención.</b> Llegar al primer valor en 1.7 minutos no sirvió si no había un motivo para volver.</li>
+      <li><b>La gamificación amplifica un hábito; no lo crea.</b> Funcionó para atraer (mil-quest) y no para retener.</li>
+      <li><b>El interés no es adquisición.</b> Las comunidades mostraban la demanda; convertirla pedía distribución, contenido y caja.</li>
+      <li><b>Un producto nuevo se explica con contenido.</b> Sin comunicación constante, ni el freemium ni los correos alcanzan.</li>
+      <li><b>El momento de valor es el momento de cobrar,</b> con el medio de pago que la gente ya usa.</li>
+      <li><b>El mensaje de dolor retiene el doble que el de herramienta,</b> y una cara reconocible baja el costo de entrada.</li>
+      <li><b>Saber parar</b> con todo respaldado es una decisión de negocio, no un abandono.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="caso1-s16">
+  <h2><i>16</i>Qué llevo a trii</h2>
+  <div class="c">
+    <p>trii es una marca grande que ya tiene, a escala, mucho de lo que yo probé en pequeño. Mi aporte es saber qué se rompe en cada pieza y cómo medirla:</p>
+    <table>
+      <thead><tr><th style="width:30%">Lo que probé</th><th style="width:28%">Lo que trii ya tiene</th><th>Lo que haría en trii</th></tr></thead>
+      <tbody>
+        <tr><td>Registro → primera búsqueda en 1.7 min, pero sin regreso</td><td>180 mil clientes y cuentas que no invierten</td><td>Medir aprobado → <b>primer depósito</b> → <b>primera orden</b> por cohortes y atacar la mayor fuga</td></tr>
+        <tr><td>Aprende estilo Duolingo y el juego del 1000%</td><td>Blog Aprende, talleres y Semana del Emisor</td><td>Una ruta corta de «mi primera inversión» dentro de la app, con progreso visible y sin promesas de rentabilidad</td></tr>
+        <tr><td>Comunidad y referencia de Apunta la Placa</td><td>Invertimos Juntas, Día trii y su comunidad</td><td>Leer la comunidad como fuente de hipótesis y convertir sus dudas en contenido y ajustes</td></tr>
+        <tr><td>Oferta tras la primera generación con IA</td><td>triipro</td><td>triipro ofrecido en el momento de valor, como la segunda orden</td></tr>
+        <tr><td>Mil como cara en anuncios, producto y correo</td><td>Creadores e influencers</td><td>Que lo que promete el creador sea lo que la persona ve al abrir la app</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="foot">Fuentes: repositorio de la plataforma, respaldo de la base de datos y del CRM al 23-nov-2026 (cifras agregadas, sin datos personales y sin la cuenta del fundador), mapeo de Apunta la Placa (19-oct), investigación de anuncios y comunidades de marketing, auditoría del embudo (2-nov), auditoría de costos (7-nov), informes SEO (2 y 11-nov) y campañas de Meta (oct–nov 2026). Capturas reales de la plataforma con una cuenta de demostración.</footer>
+
+</article>
+<article class="caso" id="caso2" data-label="Apunta la Placa" hidden>
+
+<header class="cover">
+  <div class="meta"><span>Caso 2 de 3 · Apunta la Placa</span><span>Growth Analyst – Perú · trii</span></div>
+  <h1>Cuando la comunidad le dice al producto <em>qué construir</em>.</h1>
+  <p class="lede">Un SaaS peruano en etapa muy temprana, un mercado que no conocía (la compraventa de autos y los remates judiciales) y una decisión simple que cambió el producto: observar a la comunidad en vez de moderarla.</p>
+  <p class="byline">Juan Miguel · Apoyo externo en estrategia de crecimiento · septiembre y octubre de 2026 (hace unos dos meses)</p>
+  <div class="steps">
+    <div><b>1 · Comunidad</b>Se abre un espacio tipo Skool dentro de la plataforma.</div>
+    <div><b>2 · Señal</b>Los usuarios la usan para vender autos y ofrecer remates.</div>
+    <div><b>3 · Producto</b>Nace una sección de remates judiciales en tiempo real.</div>
+    <div><b>4 · Ingreso</b>Un aliado vende su curso de remates (S/&nbsp;100) dentro de la plataforma.</div>
+  </div>
+</header>
+
+<section id="caso2-s1">
+  <h2><i>01</i>Contexto</h2>
+  <div class="c">
+    <p><b>Apunta la Placa</b> (app.apuntalaplaca.com) es un SaaS peruano de consulta de placas vehiculares para revendedores de autos. Reúne en un informe los datos de registros públicos y de tránsito, y alrededor de eso ofrece herramientas de compraventa, cursos y una comunidad.</p>
+    <ul>
+      <li><b>Modelo:</b> planes por número de consultas, de S/&nbsp;10 a S/&nbsp;150 al mes (Básico, Avanzado, PRO y Empresa), más cursos que se compran aparte.</li>
+      <li><b>Cobro:</b> manual por WhatsApp, con Yape, Plin o transferencia, y validación del comprobante.</li>
+      <li><b>Mi rol:</b> solo estrategia de crecimiento. El producto, el desarrollo y la operación eran del equipo fundador.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="caso2-s2">
+  <h2><i>02</i>Cómo empecé</h2>
+  <div class="c">
+    <p>No conocía el negocio de compraventa de autos, así que mi primer trabajo fue entenderlo:</p>
+    <ul>
+      <li>Recorrí la plataforma módulo por módulo como un usuario más: consulta de placa, formación, comunidad, planes y cobro.</li>
+      <li>Pregunté al equipo quién paga más y por qué. La respuesta: el revendedor que compra y vende autos con frecuencia y necesita muchas consultas.</li>
+      <li>Miré qué hacían esos usuarios fuera de la consulta: dónde conseguían los autos, cómo los vendían y qué información les faltaba.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="caso2-s3">
+  <h2><i>03</i>Problema</h2>
+  <div class="c">
+    <p>Consultar una placa es una <b>tarea puntual</b>: el usuario entra, consulta y se va. Para un negocio de suscripción, eso tiene dos riesgos:</p>
+    <ul>
+      <li>El usuario ocasional no tiene motivos para mantener un plan mensual.</li>
+      <li>El revendedor, el usuario más valioso, ve la plataforma como un costo operativo. Si aparece una consulta más barata, se va.</li>
+    </ul>
+    <p>La pregunta de growth: <b>¿qué hace que el usuario recurrente vuelva por algo más que una consulta?</b></p>
+  </div>
+</section>
+
+<section id="caso2-s4" class="keep">
+  <h2><i>04</i>Hipótesis</h2>
+  <div class="c">
+    <table class="hyp">
+      <tr><td>H1</td><td>Si los revendedores tienen un lugar para relacionarse dentro de la plataforma, el <b>uso real</b> de ese espacio mostrará qué necesitan además de consultar placas.</td></tr>
+      <tr><td>H2</td><td>Si el comportamiento que ya aparece en la comunidad se convierte en una función del producto, los usuarios recurrentes tendrán una <b>razón de negocio</b> para volver.</td></tr>
+      <tr><td>H3</td><td>Un aliado externo con experiencia puede <b>monetizar esa demanda</b> dentro de la plataforma sin que el equipo tenga que producir el contenido.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="caso2-s5">
+  <h2><i>05</i>Qué se hizo</h2>
+  <div class="c">
+    <ol>
+      <li><b>Se lanzó la comunidad dentro de la plataforma,</b> con publicaciones, categorías (ventas, compras, servicios, debates, ayuda), botón de WhatsApp en cada publicación y gamificación por niveles y puntos.</li>
+      <li><b>Se observó sin regular.</b> Desde el primer mes, alrededor de octubre, los usuarios la usaron para vender autos y ofrecer remates judiciales. El equipo decidió no moderar ese uso y observar qué se publicaba, quién respondía y qué se repetía.</li>
+      <li><b>La señal se convirtió en producto:</b> una sección nueva de <b>remates judiciales en tiempo real</b>. Lo que antes eran publicaciones sueltas pasó a ser una función fija de la plataforma.</li>
+      <li><b>Se sumó un aliado:</b> una persona externa que ya vendía un curso sobre remates lo ofreció dentro de la plataforma a <b>S/&nbsp;100</b>, con el mismo flujo de compra de los demás cursos.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="caso2-s6" class="keep">
+  <h2><i>06</i>Resultados</h2>
+  <div class="c">
+    <ul>
+      <li><b>La comunidad se activó sola</b> desde el primer mes, sin que el equipo tuviera que sembrar conversaciones.</li>
+      <li><b>Los usuarios compraron el curso del aliado,</b> con lo que se abrió una línea de ingresos que no dependía de vender más consultas.</li>
+      <li><b>Los usuarios recurrentes se engancharon más.</b> Los revendedores empezaron a ver la plataforma como un lugar para encontrar oportunidades y hacer negocio, no solo para revisar placas.</li>
+    </ul>
+    <p class="note">El equipo fundador no ha publicado las cifras de este caso, así que los resultados van en términos cualitativos.</p>
+  </div>
+</section>
+
+<section id="caso2-s7" class="keep">
+  <h2><i>07</i>Aprendizajes</h2>
+  <div class="c">
+    <ul>
+      <li><b>Observar antes de regular.</b> La reacción natural ante un uso no previsto es moderarlo. Aquí, ese uso era la mejor investigación de usuarios posible, y gratis.</li>
+      <li><b>La comunidad es un sensor de producto,</b> no solo un canal de retención: lo que la gente hace sin que se lo pidan dice más que una encuesta.</li>
+      <li><b>Los aliados amplían la oferta sin costo fijo.</b> El aliado puso el conocimiento y la plataforma puso la audiencia y el cobro.</li>
+      <li><b>Lo que me llevé a mi propio producto:</b> estos aprendizajes pequeños (registro gratis, comunidad, niveles con ranking y cobro por WhatsApp) fueron la base de 1000% Ads, el caso 1. Ahí también vi su límite: la comunidad y el juego funcionan cuando ya hay gente que vuelve.</li>
+      <li><b>Lo que haría distinto:</b> instrumentar la comunidad desde el primer día (quién publica, quién responde, quién compra después) y comparar la retención de los planes Avanzado y PRO entre quienes participan y quienes no. Así el efecto se demuestra con números y no solo con observación.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="caso2-s8" class="keep">
+  <h2><i>08</i>Qué llevo a trii</h2>
+  <div class="c">
+    <p>trii ya escucha a sus usuarios y los cita en público: pedían fracciones, ETF más baratos y más acciones, y eso terminó en el lanzamiento de acciones de EE.&nbsp;UU. Llevaría esa misma lógica a la comunidad y a las redes en Perú:</p>
+    <ul>
+      <li>Leer comentarios, mensajes directos y la comunidad como fuente de hipótesis, y convertir cada mes las cinco preguntas más repetidas en contenido, en un ajuste de producto o en un mensaje de activación.</li>
+      <li>Sumar creadores y aliados que ya educan sobre inversión, con su contenido cerca del producto y midiendo cuántos de sus seguidores llegan a invertir.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">Descripción del producto basada en una revisión de solo lectura de la plataforma (octubre de 2026). Los datos de usuarios y ventas son del equipo fundador y no se incluyen.</footer>
+
+</article>
+<article class="caso" id="caso3" data-label="trii · 90 días" hidden>
+
+<header class="cover">
+  <div class="meta"><span>Caso 3 de 3 · Propuesta para trii Perú</span><span>Growth Analyst – Perú · trii</span></div>
+  <h1>De 180 mil a 500 mil: que cada cuenta nueva llegue a su <em>primera inversión</em>.</h1>
+  <p class="lede">Lo que haría en mis primeros 90 días en el equipo de Growth de trii Perú: aprender el mercado desde los datos y los usuarios, rediseñar el trabajo con creadores para que se mida por inversionistas y no por vistas, y preparar la llegada de acciones de EE.&nbsp;UU.</p>
+  <p class="byline">Juan Miguel · Elaborado con información pública al 30 de noviembre de 2026</p>
+  <div class="kpis">
+    <div><b>180 mil</b><span>clientes de trii en Perú, con meta de 500 mil en 18 meses (Gestión, oct-2026)</span></div>
+    <div><b>8 de 10</b><span>cuentas nuevas de personas en la Bolsa de Lima se abren con trii</span></div>
+    <div><b>95&nbsp;%</b><span>de las órdenes del día récord de la BVL (jun-2025) salió de trii, en un «Día trii»</span></div>
+    <div><b>&lt;&nbsp;30&nbsp;%</b><span>de los usuarios de trii son mujeres, según su CEO</span></div>
+  </div>
+</header>
+
+<section id="caso3-s1">
+  <h2><i>01</i>Lo que entendí del mercado</h2>
+  <div class="c">
+    <p>trii es la puerta de entrada a la Bolsa de Lima para el inversionista nuevo: acciones peruanas, ETF extranjeros listados en la BVL y fondos mutuos, en soles o dólares, regulado por la SMV a través de Kallpa SAB. Su usuario típico tiene entre 27 y 35 años, vive en Lima (60&nbsp;%) y tiene un cargo de jefatura.</p>
+    <table>
+      <thead><tr><th style="width:15%"></th><th>Qué ofrece</th><th style="width:24%">Costo de entrada</th><th style="width:24%">Educación</th></tr></thead>
+      <tbody>
+        <tr><td><b>trii</b></td><td>BVL, ETF extranjeros en la BVL, fondos Blum. Sin fracciones. EE.&nbsp;UU. directo en 2027.</td><td>S/&nbsp;12.5 por operación hasta S/&nbsp;2,000. triipro baja 50&nbsp;%.</td><td>Blog «Aprende», talleres, Semana del Emisor, sesiones triipro.</td></tr>
+        <tr><td><b>Hapi</b></td><td>Más de 12 mil acciones y ETF de EE.&nbsp;UU., fracciones y cripto. Sin BVL.</td><td>US$&nbsp;0.10–0.15 por orden, pero cobra por depositar soles.</td><td>Hapi Learning, más de 50 webinars.</td></tr>
+        <tr><td><b>XTB</b></td><td>Acciones y ETF globales, fracciones, CFD. Regulado fuera del Perú.</td><td>0&nbsp;% hasta 100 mil euros al mes.</td><td>Cuenta demo, webinars diarios, cursos.</td></tr>
+        <tr><td><b>Lemon</b></td><td>Cripto desde S/&nbsp;1 y, desde 2026, acciones de EE.&nbsp;UU. desde US$&nbsp;1. Paga con Yape y Plin.</td><td>Muy bajo.</td><td>Cursos dentro de la app; alianzas con Coderhouse y Platzi.</td></tr>
+      </tbody>
+    </table>
+    <p><b>Dónde gana trii:</b> es la única app para principiantes con acceso a la BVL, tiene confianza regulatoria local y depósitos gratis desde cualquier banco. <b>Dónde pierde:</b> en compras pequeñas (S/&nbsp;100 pagan S/&nbsp;12.5 de comisión), en el catálogo de EE.&nbsp;UU. y en educación estructurada. <b>El riesgo nuevo es Lemon:</b> dice tener 488 mil usuarios activos al mes en Perú y ya vende acciones de EE.&nbsp;UU. desde un dólar.</p>
+  </div>
+</section>
+
+<section id="caso3-s2" class="keep">
+  <h2><i>02</i>Lo que dice trii</h2>
+  <div class="c">
+    <p>Leí lo que publican su CEO, Diego Torres, y su Head of Growth, Juanita Pirabán. Hay cuatro ideas que se repiten y que tomo como principios del plan:</p>
+    <div class="quote">«Innovar no es inventar algo nuevo, sino quitar las barreras que hacen que la gente nunca dé el primer paso.»<small>Juanita Pirabán, sobre el fondo con exposición a bitcoin (LinkedIn, 2026)</small></div>
+    <ul>
+      <li><b>Escuchar al usuario y quitar barreras:</b> fracciones, ETF más baratos y más acciones eran lo que más pedían, y eso definió el lanzamiento de EE.&nbsp;UU. en Colombia y Chile.</li>
+      <li><b>Foco:</b> «decirle no a muchas cosas buenas» para empujar un solo objetivo.</li>
+      <li><b>Más mujeres invirtiendo:</b> la iniciativa «Invertimos Juntas» reunió a más de 3 mil mujeres en la región.</li>
+      <li><b>Confianza regulada:</b> en Perú, el mensaje del CEO es invertir en plataformas reguladas localmente, sin recomendaciones individuales ni promesas de rentabilidad.</li>
+    </ul>
+    <p>En Colombia, trii ya habla de gestión de patrimonio, fondos y asesoría con IA. En Perú, el mensaje todavía es de entrada: la Bolsa de Lima, acciones tecnológicas, dólares y lo que viene en 2027.</p>
+  </div>
+</section>
+
+<section id="caso3-s3" class="keep">
+  <h2><i>03</i>El problema de growth</h2>
+  <div class="c">
+    <p>Llegar a 500 mil no depende solo de abrir más cuentas, sino de que las cuentas inviertan. En julio de 2025, trii Perú tenía 190 mil cuentas abiertas y 70 mil clientes activos. Es el mismo patrón que viví en mis proyectos de growth, incluido 1000% Ads: <b>la adquisición funciona y el valor se pierde entre el registro y la primera acción.</b></p>
+    <table class="hyp">
+      <tr><td>H1</td><td>La mayor fuga está entre la cuenta aprobada y el primer depósito. La barrera principal no es el dinero, sino la duda sobre qué comprar con poco y el peso de la comisión en montos chicos.</td></tr>
+      <tr><td>H2</td><td>El usuario que llega por un creador activa más rápido si encuentra una ruta guiada y coherente con lo que ese creador le prometió (misma acción, mismo lenguaje, mismo primer paso).</td></tr>
+      <tr><td>H3</td><td>Las fechas sin comisión (Día trii, Semana del Emisor) funcionan como el momento de activación: son el mejor día para convertir cuentas dormidas en inversionistas.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="caso3-s4" class="brk">
+  <h2><i>04</i>Plan de 90 días</h2>
+  <div class="c">
+    <h3>Días 1 a 30 · Aprender y medir</h3>
+    <ul>
+      <li><b>Recorrer el journey completo</b> como usuario nuevo en la app y en la web: apertura con DNI, aprobación, depósito, primera orden. Anotar cada fricción con tiempos.</li>
+      <li><b>Revisar los eventos y las rutas:</b> qué se mide hoy, dónde abandona la gente y qué falta instrumentar. Grabaciones de sesión y mapas de calor en la web y en las landings.</li>
+      <li><b>Hablar con 15 usuarios</b> en tres grupos (aprobados sin depósito, depósito sin orden e inversionistas activos) y leer comentarios y mensajes de redes. Resultado: las diez dudas más frecuentes antes de la primera inversión.</li>
+      <li><b>Encontrar la métrica de activación con cohortes:</b> qué acción, en qué plazo, predice que alguien siga invirtiendo a los 90 días (por ejemplo, primera orden en 14 días o dos órdenes en 30).</li>
+      <li><b>Auditar el trabajo actual con creadores:</b> cuánto trae cada uno en cuentas, depósitos y órdenes, no en vistas.</li>
+    </ul>
+    <h3>Días 31 a 60 · Creadores que activan, no solo que alcanzan</h3>
+    <ul>
+      <li><b>Una landing por creador</b> con su cara, su lenguaje y una sola ruta: «así hice mi primera inversión en la BVL». La construyo yo, con UTM y código propios.</li>
+      <li><b>Contenido en tres niveles:</b> creadores grandes para alcance, micro-creadores de finanzas peruanos para confianza y usuarios reales contando su primera compra. Cada pieza se amplifica con anuncios desde la cuenta del creador.</li>
+      <li><b>Formatos que activan:</b> «mi primera compra en vivo», «qué compré con mi gratificación» y series cortas con la Semana del Emisor, siempre sin prometer rentabilidades.</li>
+      <li><b>Una línea para mujeres</b> con creadoras peruanas, conectada a «Invertimos Juntas», porque el mercado tiene menos del 30&nbsp;% de mujeres.</li>
+      <li><b>Pago y renovación por resultados:</b> cada creador se evalúa por el costo por inversionista activado.</li>
+    </ul>
+    <h3>Días 61 a 90 · Activación en el momento justo</h3>
+    <ul>
+      <li><b>Flujos por estado en Customer.io:</b> aprobado sin depósito, depósito sin orden, primera orden y dormido. Cada flujo con un grupo de control para medir su efecto real.</li>
+      <li><b>Un Día trii Perú</b> como prueba de reactivación: cuentas dormidas invitadas con una ruta guiada al primer paso, medido contra un grupo que no recibe la invitación.</li>
+      <li><b>Preparar el lanzamiento de EE.&nbsp;UU. en 2027:</b> lista de espera, contenido previo con los creadores y segmentos listos (quienes ya compran ETF extranjeros en la BVL y quienes se fueron a Hapi o Lemon).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="caso3-s5" class="keep">
+  <h2><i>05</i>Experimentos priorizados</h2>
+  <div class="c">
+    <table>
+      <thead><tr><th>Experimento</th><th style="width:30%">Métrica principal</th><th class="n" style="width:9%">ICE</th></tr></thead>
+      <tbody>
+        <tr><td>Ruta guiada post-aprobación: «tu primera inversión en 3 pasos», con un ejemplo de monto donde la comisión pese poco</td><td>% de aprobados que deposita en 7 días</td><td class="n">8.0</td></tr>
+        <tr><td>Landing por creador frente a la landing general, con el mismo tráfico</td><td>Costo por inversionista activado</td><td class="n">7.7</td></tr>
+        <tr><td>Recordatorio por estado (depósito sin orden) con las tres acciones más compradas por personas nuevas, sin recomendar</td><td>% de depósitos con orden en 14 días</td><td class="n">7.3</td></tr>
+        <tr><td>Día trii para cuentas dormidas, con grupo de control</td><td>Reactivación incremental</td><td class="n">7.0</td></tr>
+        <tr><td>Prueba de triipro en el momento de la segunda orden</td><td>% que pasa a triipro en 30 días</td><td class="n">6.3</td></tr>
+        <tr><td>Serie con creadoras para mujeres que empiezan</td><td>% de mujeres en cuentas nuevas activadas</td><td class="n">6.0</td></tr>
+      </tbody>
+    </table>
+    <p class="note">ICE = impacto, confianza y facilidad, de 1 a 10, en promedio. Es una priorización inicial para validar con los datos internos de trii.</p>
+  </div>
+</section>
+
+<section id="caso3-s6" class="keep">
+  <h2><i>06</i>Cómo mediría el éxito</h2>
+  <div class="c">
+    <ul>
+      <li><b>North Star propuesta:</b> inversionistas activos al mes en Perú. Contramétrica: costo por inversionista activado.</li>
+      <li><b>Métricas de entrada:</b> % de aprobados que deposita en 7 días, % de depósitos con orden en 14 días, % que vuelve a invertir a los 60 días.</li>
+      <li><b>Por canal y creador:</b> cuentas, depósitos y órdenes, gracias a UTM y códigos con dueño.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="caso3-s7" class="keep">
+  <h2><i>07</i>Qué aporto y qué me falta</h2>
+  <div class="c">
+    <table>
+      <thead><tr><th style="width:42%">Lo que traigo</th><th>Lo que aún me falta y cómo lo cubro</th></tr></thead>
+      <tbody>
+        <tr><td>Fintech peruana: adquisición en Meta, TikTok y Google, embudo de activación, Mixpanel y UTM, y el módulo Invertir con trii como aliado.</td><td><b>Customer.io:</b> trabajé flujos de remarketing por intención y migré el mailing a un sistema propio sobre Amazon SES; la lógica de estados y disparadores es la misma, y la herramienta la aprendería en el primer mes.</td></tr>
+        <tr><td>Construcción con IA: landings, piezas y sistemas de contenido con Claude Code, más un sistema propio para analizar anuncios de la Biblioteca de Meta.</td><td><b>SQL y BigQuery:</b> mi análisis ha sido en Mixpanel, GA4 y hojas de cálculo. Es lo primero que reforzaría.</td></tr>
+        <tr><td>Contenido: dirección de piezas para anuncios, planificación de colaboraciones con creadores de finanzas y relación con marcas y aliados (bancos y fintech en Reevalúa).</td><td><b>Contenido frente a cámara:</b> tengo disposición para hacerlo cuando el equipo lo necesite.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="foot">Fuentes públicas: trii.pe y trii.co (FAQ, triipro), Gestión (13 y 30-oct-2026, 08-ene-2026, 15-ene-2025), Forbes Chile (jul-2025), Valora Analitik (jun-2025), La República (ene-2025, oct-2026), publicaciones en LinkedIn de Diego Torres y Juanita Pirabán, y las páginas oficiales de Hapi, XTB y Lemon. Las cifras de usuarios combinan cuentas abiertas y clientes activos según cada fuente.</footer>
+
+</article>
+    <div class="next" id="next"></div>
+  </main>
+</div>
+<div class="lb" id="lb"><img alt=""><p></p></div>
+<script>
+const arts=[...document.querySelectorAll('article.caso')];
+const tabs=document.querySelector('.tabs'),toc=document.getElementById('toc'),next=document.getElementById('next');
+arts.forEach((a,i)=>{const b=document.createElement('button');b.role='tab';b.innerHTML=`<span>0${i+1}</span>${a.dataset.label}`;b.onclick=()=>go(a.id,true);tabs.appendChild(b);});
+let cur;
+function go(id,top){
+  const a=arts.find(x=>x.id===id)||arts[0];cur=a;
+  arts.forEach(x=>x.hidden=x!==a);
+  [...tabs.children].forEach((b,i)=>b.setAttribute('aria-selected',arts[i]===a));
+  toc.innerHTML='';
+  a.querySelectorAll('section').forEach(s=>{const h=s.querySelector('h2');if(!h)return;const n=h.querySelector('i')?.textContent||'';const t=h.textContent.replace(n,'').trim();
+    const l=document.createElement('a');l.href='#'+s.id;l.innerHTML=`<i>${n}</i>${t}`;l.dataset.id=s.id;toc.appendChild(l);});
+  const i=arts.indexOf(a);next.innerHTML='';
+  if(i>0)next.insertAdjacentHTML('beforeend',`<button data-go="${arts[i-1].id}"><small>← Anterior</small>${arts[i-1].dataset.label}</button>`);
+  if(i<arts.length-1)next.insertAdjacentHTML('beforeend',`<button data-go="${arts[i+1].id}"><small>Siguiente →</small>${arts[i+1].dataset.label}</button>`);
+  next.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.go,true));
+  if(location.hash.slice(1).split('-')[0]!==a.id)history.replaceState(null,'','#'+a.id);
+  if(top)window.scrollTo({top:0});
+  spy();
+}
+function spy(){
+  const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  document.querySelector('.progress').style.width=(p*100)+'%';
+  if(!cur)return;let on=null;
+  cur.querySelectorAll('section').forEach(s=>{if(s.getBoundingClientRect().top<160)on=s.id;});
+  toc.querySelectorAll('a').forEach(l=>l.classList.toggle('on',l.dataset.id===on));
+}
+addEventListener('scroll',spy,{passive:true});
+document.addEventListener('click',e=>{
+  const h=e.target.closest('section>h2');if(h){h.parentElement.classList.toggle('fold');return;}
+  const img=e.target.closest('figure img');if(img){const lb=document.getElementById('lb');lb.querySelector('img').src=img.src;lb.querySelector('p').textContent=img.closest('figure').querySelector('figcaption')?.textContent||'';lb.classList.add('on');return;}
+  if(e.target.closest('#lb'))document.getElementById('lb').classList.remove('on');
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on');});
+let folded=false;document.getElementById('fold').onclick=e=>{folded=!folded;cur.querySelectorAll('section').forEach(s=>s.classList.toggle('fold',folded));e.target.textContent=folded?'Expandir secciones':'Contraer secciones';};
+const start=location.hash.slice(1);go(start.split('-')[0]||'caso1');
+if(start.includes('-'))document.getElementById(start)?.scrollIntoView();
+</script>
+</body>
+</html>
