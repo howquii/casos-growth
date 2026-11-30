@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Caso propio · Apunta la Placa</title>
+<style>
+:root{--ink:#121614;--body:#2a302c;--muted:#68716b;--line:#d9dfdb;--hair:#e9eeea;--g900:#0b3b2a;--g700:#11633f;--g500:#1f9d5c;--g100:#e3f1e8;--g50:#f4faf6;--bg:#e9eeeb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--body);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+b,strong{color:var(--ink);font-weight:600}
+em{font-style:normal;color:var(--g700)}
+
+/* ---------- Escenario ---------- */
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.s{position:absolute;inset:0;background:#fff;padding:50px 72px 46px;display:none;flex-direction:column;box-shadow:0 10px 40px rgba(11,59,42,.12);font-size:16px;line-height:1.45;overflow:hidden}
+.s.on{display:flex}
+.top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:3px solid var(--g700);padding-top:8px;margin-bottom:26px;flex:none}
+.top span:first-child{color:var(--g700);font-weight:600}
+.s h2{font-size:34px;line-height:1.1;letter-spacing:-.02em;font-weight:500;color:var(--ink);margin:0 0 12px;max-width:1000px}
+.s h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin:0 0 8px;font-weight:600}
+.lead{font-size:19px;line-height:1.45;font-weight:300;color:var(--body);margin:0 0 22px;max-width:1000px}
+.s p{margin:0 0 10px}
+.s ul{margin:0;padding-left:18px}.s li{margin-bottom:7px}.s li::marker{color:var(--g500)}
+.body{flex:1;min-height:0}
+.note{font-size:12px;color:var(--muted)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.g64{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;align-items:start}
+.col{border-top:1px solid var(--ink);padding-top:12px}
+.col b.n{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin-bottom:6px}
+.kpi{border-top:1px solid var(--line);padding-top:12px}
+.kpi b{display:block;font-size:44px;font-weight:300;letter-spacing:-.03em;color:var(--g700);line-height:1}
+.kpi span{display:block;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.4}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px solid var(--ink);padding:6px 14px 6px 0}
+td{border-bottom:1px solid var(--hair);padding:8px 14px 8px 0;vertical-align:top}
+td:first-child{color:var(--ink);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;color:var(--g700);font-weight:600;white-space:nowrap}
+.callout{border-left:3px solid var(--g700);background:var(--g50);padding:14px 18px;font-size:17px;line-height:1.45;margin-top:18px}
+.quote{font-size:24px;line-height:1.35;font-weight:300;color:var(--g900);border-left:3px solid var(--g500);padding-left:18px;margin:0 0 22px}
+.quote small{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.steps div{padding:14px 18px 0 0;font-size:15px}
+.steps b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin-bottom:6px}
+.bars .r{display:grid;grid-template-columns:330px 1fr 86px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.bars .bar{height:12px;background:var(--g100)}.bars .bar i{display:block;height:100%;background:var(--g700)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+figure{margin:0}
+figure img{display:block;width:100%;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+.fit img{height:100%;object-fit:cover;object-position:top left}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);border:1px solid var(--g500);padding:2px 7px;margin-right:6px}
+
+/* Portada y separadores */
+.s.dark{background:var(--g900);color:#cfe3d7}
+.s.dark .top{border-color:var(--g500);color:#8fb5a0}.s.dark .top span:first-child{color:#7fd6a6}
+.s.dark h1,.s.dark h2,.s.dark b{color:#fff}.s.dark em{color:#7fd6a6}
+.s.dark .lead{color:#cfe3d7}
+.s h1{font-size:60px;line-height:1.02;letter-spacing:-.035em;font-weight:500;margin:40px 0 22px;max-width:1050px}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:auto;border-top:1px solid rgba(255,255,255,.25);padding-top:20px}
+.toc div{font-size:15px;line-height:1.6}
+.toc b.p{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7fd6a6;margin-bottom:8px}
+.toc a{color:#fff;text-decoration:none;display:block;font-size:19px;font-weight:300}
+.toc a i{font-style:normal;color:#7fd6a6;margin-right:10px;font-variant-numeric:tabular-nums}
+.toc a:hover{text-decoration:underline}
+.s.part{background:var(--g700);color:#e2f1e8}
+.s.part .top{border-color:#fff;color:#bfe0cc}.s.part .top span:first-child{color:#fff}
+.s.part h1{color:#fff}.s.part .lead{color:#e2f1e8;max-width:860px}
+.s.part .big{font-size:150px;font-weight:200;color:rgba(255,255,255,.35);line-height:1;letter-spacing:-.05em;margin-top:auto}
+
+/* Controles */
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 16px;z-index:10;font-size:13px;color:var(--muted)}
+#ui button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;cursor:pointer;border-radius:2px}
+#ui button:hover{border-color:var(--g700);color:var(--g700)}
+#ui .sp{flex:1}
+#count{font-variant-numeric:tabular-nums;min-width:60px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--g700);z-index:11;transition:width .2s}
+#ov{position:fixed;inset:0;background:rgba(233,238,235,.97);z-index:20;display:none;overflow:auto;padding:28px 20px 60px}
+#ov.on{display:block}
+#ov h4{max-width:1200px;margin:0 auto 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--g700)}
+#ov .grid{max-width:1200px;margin:0 auto 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#ov button{font:inherit;text-align:left;background:#fff;border:1px solid var(--line);padding:10px 12px;cursor:pointer;font-size:13px;color:var(--ink);line-height:1.35;min-height:64px}
+#ov button i{display:block;font-style:normal;color:var(--muted);font-size:11px;margin-bottom:4px}
+#ov button:hover,#ov button.cur{border-color:var(--g700)}
+#lb{position:fixed;inset:0;background:rgba(11,20,16,.92);display:none;align-items:center;justify-content:center;z-index:30;padding:24px;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:90vh}
+.hint{font-size:12px}
+
+/* ---------- Móvil: diapositivas en columna ---------- */
+@media (max-width:820px){
+  #stage{position:static;display:block}
+  #deck{width:auto;height:auto;transform:none!important}
+  .s{position:relative;display:flex;inset:auto;margin:0 0 10px;padding:22px 18px 26px;box-shadow:none;font-size:15px}
+  .top{margin-bottom:16px;font-size:10px}
+  .s h1{font-size:34px;margin:18px 0 14px}.s h2{font-size:24px}.lead{font-size:16px}
+  .g2,.g3,.g4,.g64,.toc,.steps{grid-template-columns:1fr;gap:18px}
+  .steps div{padding-right:0}
+  .bars .r{grid-template-columns:1fr 70px}.bars .bar{display:none}
+  table{font-size:13px;display:block;overflow-x:auto}
+  .kpi b{font-size:34px}.quote{font-size:19px}
+  .s.part .big{font-size:80px}
+  .fit img{height:auto}
+  #ui .desk{display:none}
+  #ui{background:rgba(255,255,255,.95);border-top:1px solid var(--line)}
+  body{padding-bottom:56px}
+}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff}
+  #stage{position:static;display:block}#deck{transform:none!important;width:1280px;height:auto}
+  .s{position:relative;display:flex!important;width:1280px;height:720px;box-shadow:none;break-after:page}
+  #ui,#prog,#ov,#lb{display:none!important}
+}
+
+.s.dark .kpi{border-color:rgba(255,255,255,.22)}.s.dark .kpi b{color:#7fd6a6}.s.dark .kpi span{color:#a9c9b7}
+.s.dark .steps{border-color:rgba(255,255,255,.35)}.s.dark .steps b{color:#7fd6a6}.s.dark .steps div{color:#cfe3d7}
+.s.dark>h2{font-size:46px;line-height:1.06;margin-top:24px}@media (max-width:820px){.s.dark>h2{font-size:28px}}
+.s.dark .back{color:#8fb5a0;font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="stage"><div id="deck">
+<section class="s dark" data-t="Apunta la Placa · Resumen">
+  <div class="top"><span>Caso propio 02 · Apunta la Placa</span><span>Apoyo externo en estrategia · sep–oct 2026</span></div>
+  <h2>Cuando la comunidad le dice al producto <em>qué construir</em>.</h2>
+  <p class="lead">Un SaaS peruano en etapa muy temprana, un mercado que no conocía (la compraventa de autos y los remates judiciales) y una decisión simple que cambió el producto: observar a la comunidad en vez de moderarla.</p>
+  <div class="steps" style="margin-top:auto">
+    <div><b>1 · Comunidad</b>Se abre un espacio tipo Skool dentro de la plataforma.</div>
+    <div><b>2 · Señal</b>Los usuarios la usan para vender autos y ofrecer remates.</div>
+    <div><b>3 · Producto</b>Nace una sección de remates judiciales en tiempo real.</div>
+    <div><b>4 · Ingreso</b>Un aliado vende su curso de remates (S/&nbsp;100) dentro de la plataforma.</div>
+  </div>
+</section>
+
+<section class="s" data-t="Apunta la Placa · Contexto y problema">
+  <div class="top"><span>Caso propio 02 · Apunta la Placa</span><span>Contexto y problema</span></div>
+  <h2>Consultar una placa es una tarea puntual: el usuario entra, consulta y se va.</h2>
+  <div class="body g2" style="margin-top:10px">
+    <div class="col"><b class="n">Contexto</b>
+      <ul><li>SaaS peruano de consulta de placas vehiculares para revendedores de autos, con herramientas de compraventa, cursos y comunidad.</li>
+      <li>Planes de S/&nbsp;10 a S/&nbsp;150 al mes, más cursos aparte. Cobro manual por WhatsApp con Yape, Plin o transferencia.</li>
+      <li><b>Mi rol:</b> solo estrategia de crecimiento. Producto, desarrollo y operación eran del equipo fundador.</li></ul></div>
+    <div class="col"><b class="n">Problema</b>
+      <ul><li>El usuario ocasional no tiene motivos para mantener un plan mensual.</li>
+      <li>El revendedor, el usuario más valioso, ve la plataforma como un costo. Si aparece una consulta más barata, se va.</li></ul>
+      <div class="callout">¿Qué hace que el usuario recurrente vuelva por algo más que una consulta?</div></div>
+  </div>
+</section>
+
+<section class="s" data-t="Apunta la Placa · Hipótesis y qué se hizo">
+  <div class="top"><span>Caso propio 02 · Apunta la Placa</span><span>Hipótesis y ejecución</span></div>
+  <h2>Observar antes de regular.</h2>
+  <div class="body g2">
+    <div>
+      <h3>Hipótesis</h3>
+      <table>
+        <tr><td style="color:var(--g700)">H1</td><td>Un lugar para relacionarse mostrará, por su uso real, qué necesitan además de consultar placas.</td></tr>
+        <tr><td style="color:var(--g700)">H2</td><td>Convertir ese comportamiento en función del producto da a los recurrentes una razón de negocio para volver.</td></tr>
+        <tr><td style="color:var(--g700)">H3</td><td>Un aliado externo puede monetizar esa demanda sin que el equipo produzca el contenido.</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Qué se hizo</h3>
+      <ul>
+        <li><b>Comunidad dentro de la plataforma,</b> con categorías, botón de WhatsApp y niveles con puntos.</li>
+        <li><b>Se observó sin regular:</b> desde el primer mes la usaron para vender autos y ofrecer remates.</li>
+        <li><b>La señal se volvió producto:</b> remates judiciales en tiempo real.</li>
+        <li><b>Se sumó un aliado</b> que vendió su curso de remates a S/&nbsp;100 en la plataforma.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-t="Apunta la Placa · Resultados y aprendizajes">
+  <div class="top"><span>Caso propio 02 · Apunta la Placa</span><span>Resultados y aprendizajes</span></div>
+  <h2>La comunidad funcionó como sensor de producto.</h2>
+  <div class="body g2">
+    <div class="col"><b class="n">Resultados</b>
+      <ul><li>La comunidad se activó sola desde el primer mes.</li>
+      <li>Los usuarios compraron el curso del aliado: una línea de ingresos que no dependía de vender más consultas.</li>
+      <li>Los revendedores empezaron a ver la plataforma como un lugar para hacer negocio.</li>
+      <li><b>La gente quería algo más:</b> además de revisar placas, quería aprender a vender más y encontrar nuevas oportunidades de retorno.</li></ul>
+      <p class="note">El equipo fundador no ha publicado las cifras, así que los resultados van en términos cualitativos.</p></div>
+    <div class="col"><b class="n">Aprendizajes</b>
+      <ul><li>Lo que la gente hace sin que se lo pidan dice más que una encuesta.</li>
+      <li>Los aliados amplían la oferta sin costo fijo.</li>
+      <li>Estos aprendizajes fueron la base de la plataforma 1000% Ads. Ahí vi su límite: la comunidad y el juego funcionan cuando ya hay gente que vuelve.</li>
+      <li><b>Lo que haría distinto:</b> instrumentar la comunidad desde el día uno y comparar la retención de quienes participan y quienes no.</li></ul></div>
+  </div>
+</section>
+
+<section class="s" data-t="Apunta la Placa · Qué llevo a trii">
+  <div class="top"><span>Caso propio 02 · Apunta la Placa</span><span>Puente a trii</span></div>
+  <h2>trii ya escucha a sus usuarios. Llevaría esa lógica a la comunidad en Perú.</h2>
+  <p class="lead">Pedían fracciones, ETF más baratos y más acciones, y eso terminó en el lanzamiento de acciones de EE.&nbsp;UU. en Colombia y Chile.</p>
+  <div class="body g2">
+    <div class="col"><b class="n">Comunidad como fuente de hipótesis</b>Leer comentarios, mensajes y la comunidad, y convertir cada mes las cinco preguntas más repetidas en contenido, un ajuste de producto o un mensaje de activación.</div>
+    <div class="col"><b class="n">Aliados y creadores</b>Sumar creadores que ya educan sobre inversión, con su contenido cerca del producto y midiendo cuántos de sus seguidores llegan a invertir.</div>
+  </div>
+</section>
+<section class="s dark" data-t="Fuentes">
+  <div class="top"><span>Caso propio · Apunta la Placa</span><span class="by">Juan Miguel · Growth Analyst – Perú</span></div>
+  <h2 style="color:#fff;margin-top:30px">Gracias.</h2>
+  <p class="note" style="color:#a9c9b7;margin-top:auto;font-size:13px;line-height:1.55"><b style="color:#cfe3d7">Fuentes.</b> Revisión de solo lectura de la plataforma (octubre de 2026) y trabajo de estrategia con el equipo fundador. Los datos de usuarios y ventas son del equipo fundador y no se incluyen.</p>
+</section>
+</div></div>
+<div id="ui">
+  <button id="prev" aria-label="Anterior">←</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Siguiente">→</button>
+  <span class="sp"></span>
+  <span class="hint desk">Flechas o espacio para avanzar</span>
+  <button id="ovb">Índice</button>
+  <button class="desk" onclick="window.print()">PDF</button>
+</div>
+<div id="ov"></div>
+<div id="lb"><img alt=""></div>
+
+<script>
+const S=[...document.querySelectorAll('.s')],deck=document.getElementById('deck');
+let i=0;const mob=()=>matchMedia('(max-width:820px)').matches;
+function fit(){if(mob()){deck.style.transform='';return;}const k=Math.min((innerWidth-40)/1280,(innerHeight-70)/720);deck.style.transform=`scale(${k})`;}
+function show(n,push){
+  i=Math.max(0,Math.min(S.length-1,n));
+  if(mob()){S[i].scrollIntoView();}else{S.forEach((s,j)=>s.classList.toggle('on',j===i));}
+  document.getElementById('count').textContent=`${i+1} / ${S.length}`;
+  document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';
+  if(push!==false)history.replaceState(null,'','#'+(i+1));
+}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+addEventListener('keydown',e=>{
+  if(document.getElementById('lb').classList.contains('on')||document.getElementById('ov').classList.contains('on')){if(e.key==='Escape'){lbClose();ovClose();}return;}
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1);}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1);}
+  if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1);
+  if(e.key==='i'||e.key==='o')ovOpen();
+});
+let tx=null;deck.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+deck.addEventListener('touchend',e=>{if(tx===null||mob())return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null;});
+/* índice */
+const ov=document.getElementById('ov');
+function ovOpen(){let h='<h4>'+document.title+'</h4><div class="grid">';S.forEach((s,j)=>{h+=`<button data-n="${j}" class="${j===i?'cur':''}"><i>${j+1}</i>${s.dataset.t.replace(/^[^·]*· /,'')}</button>`;});
+  ov.innerHTML=h+'</div>';ov.classList.add('on');ov.querySelectorAll('button').forEach(b=>b.onclick=()=>{ovClose();show(+b.dataset.n);});}
+function ovClose(){ov.classList.remove('on');}
+document.getElementById('ovb').onclick=()=>ov.classList.contains('on')?ovClose():ovOpen();
+ov.addEventListener('click',e=>{if(e.target===ov)ovClose();});
+/* imágenes */
+const lb=document.getElementById('lb');function lbClose(){lb.classList.remove('on');}
+document.addEventListener('click',e=>{const im=e.target.closest('figure img');if(im){lb.querySelector('img').src=im.src;lb.classList.add('on');}else if(e.target.closest('#lb'))lbClose();
+  const a=e.target.closest('.toc a');if(a){e.preventDefault();show(+a.getAttribute('href').slice(1)-1);}});
+/* móvil: contador según scroll */
+addEventListener('scroll',()=>{if(!mob())return;let n=0;S.forEach((s,j)=>{if(s.getBoundingClientRect().top<innerHeight*.4)n=j;});if(n!==i){i=n;document.getElementById('count').textContent=`${i+1} / ${S.length}`;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';}},{passive:true});
+addEventListener('resize',()=>{fit();show(i,false);});
+fit();show((parseInt(location.hash.slice(1))||1)-1,false);
+</script>
+</body>
+</html>

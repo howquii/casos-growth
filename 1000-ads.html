@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Caso propio · 1000% Ads</title>
+<style>
+:root{--ink:#121614;--body:#2a302c;--muted:#68716b;--line:#d9dfdb;--hair:#e9eeea;--g900:#0b3b2a;--g700:#11633f;--g500:#1f9d5c;--g100:#e3f1e8;--g50:#f4faf6;--bg:#e9eeeb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--body);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+b,strong{color:var(--ink);font-weight:600}
+em{font-style:normal;color:var(--g700)}
+
+/* ---------- Escenario ---------- */
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.s{position:absolute;inset:0;background:#fff;padding:50px 72px 46px;display:none;flex-direction:column;box-shadow:0 10px 40px rgba(11,59,42,.12);font-size:16px;line-height:1.45;overflow:hidden}
+.s.on{display:flex}
+.top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:3px solid var(--g700);padding-top:8px;margin-bottom:26px;flex:none}
+.top span:first-child{color:var(--g700);font-weight:600}
+.s h2{font-size:34px;line-height:1.1;letter-spacing:-.02em;font-weight:500;color:var(--ink);margin:0 0 12px;max-width:1000px}
+.s h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin:0 0 8px;font-weight:600}
+.lead{font-size:19px;line-height:1.45;font-weight:300;color:var(--body);margin:0 0 22px;max-width:1000px}
+.s p{margin:0 0 10px}
+.s ul{margin:0;padding-left:18px}.s li{margin-bottom:7px}.s li::marker{color:var(--g500)}
+.body{flex:1;min-height:0}
+.note{font-size:12px;color:var(--muted)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.g64{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;align-items:start}
+.col{border-top:1px solid var(--ink);padding-top:12px}
+.col b.n{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin-bottom:6px}
+.kpi{border-top:1px solid var(--line);padding-top:12px}
+.kpi b{display:block;font-size:44px;font-weight:300;letter-spacing:-.03em;color:var(--g700);line-height:1}
+.kpi span{display:block;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.4}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px solid var(--ink);padding:6px 14px 6px 0}
+td{border-bottom:1px solid var(--hair);padding:8px 14px 8px 0;vertical-align:top}
+td:first-child{color:var(--ink);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;color:var(--g700);font-weight:600;white-space:nowrap}
+.callout{border-left:3px solid var(--g700);background:var(--g50);padding:14px 18px;font-size:17px;line-height:1.45;margin-top:18px}
+.quote{font-size:24px;line-height:1.35;font-weight:300;color:var(--g900);border-left:3px solid var(--g500);padding-left:18px;margin:0 0 22px}
+.quote small{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.steps div{padding:14px 18px 0 0;font-size:15px}
+.steps b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin-bottom:6px}
+.bars .r{display:grid;grid-template-columns:330px 1fr 86px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.bars .bar{height:12px;background:var(--g100)}.bars .bar i{display:block;height:100%;background:var(--g700)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+figure{margin:0}
+figure img{display:block;width:100%;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+.fit img{height:100%;object-fit:cover;object-position:top left}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);border:1px solid var(--g500);padding:2px 7px;margin-right:6px}
+
+/* Portada y separadores */
+.s.dark{background:var(--g900);color:#cfe3d7}
+.s.dark .top{border-color:var(--g500);color:#8fb5a0}.s.dark .top span:first-child{color:#7fd6a6}
+.s.dark h1,.s.dark h2,.s.dark b{color:#fff}.s.dark em{color:#7fd6a6}
+.s.dark .lead{color:#cfe3d7}
+.s h1{font-size:60px;line-height:1.02;letter-spacing:-.035em;font-weight:500;margin:40px 0 22px;max-width:1050px}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:auto;border-top:1px solid rgba(255,255,255,.25);padding-top:20px}
+.toc div{font-size:15px;line-height:1.6}
+.toc b.p{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7fd6a6;margin-bottom:8px}
+.toc a{color:#fff;text-decoration:none;display:block;font-size:19px;font-weight:300}
+.toc a i{font-style:normal;color:#7fd6a6;margin-right:10px;font-variant-numeric:tabular-nums}
+.toc a:hover{text-decoration:underline}
+.s.part{background:var(--g700);color:#e2f1e8}
+.s.part .top{border-color:#fff;color:#bfe0cc}.s.part .top span:first-child{color:#fff}
+.s.part h1{color:#fff}.s.part .lead{color:#e2f1e8;max-width:860px}
+.s.part .big{font-size:150px;font-weight:200;color:rgba(255,255,255,.35);line-height:1;letter-spacing:-.05em;margin-top:auto}
+
+/* Controles */
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 16px;z-index:10;font-size:13px;color:var(--muted)}
+#ui button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;cursor:pointer;border-radius:2px}
+#ui button:hover{border-color:var(--g700);color:var(--g700)}
+#ui .sp{flex:1}
+#count{font-variant-numeric:tabular-nums;min-width:60px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--g700);z-index:11;transition:width .2s}
+#ov{position:fixed;inset:0;background:rgba(233,238,235,.97);z-index:20;display:none;overflow:auto;padding:28px 20px 60px}
+#ov.on{display:block}
+#ov h4{max-width:1200px;margin:0 auto 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--g700)}
+#ov .grid{max-width:1200px;margin:0 auto 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#ov button{font:inherit;text-align:left;background:#fff;border:1px solid var(--line);padding:10px 12px;cursor:pointer;font-size:13px;color:var(--ink);line-height:1.35;min-height:64px}
+#ov button i{display:block;font-style:normal;color:var(--muted);font-size:11px;margin-bottom:4px}
+#ov button:hover,#ov button.cur{border-color:var(--g700)}
+#lb{position:fixed;inset:0;background:rgba(11,20,16,.92);display:none;align-items:center;justify-content:center;z-index:30;padding:24px;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:90vh}
+.hint{font-size:12px}
+
+/* ---------- Móvil: diapositivas en columna ---------- */
+@media (max-width:820px){
+  #stage{position:static;display:block}
+  #deck{width:auto;height:auto;transform:none!important}
+  .s{position:relative;display:flex;inset:auto;margin:0 0 10px;padding:22px 18px 26px;box-shadow:none;font-size:15px}
+  .top{margin-bottom:16px;font-size:10px}
+  .s h1{font-size:34px;margin:18px 0 14px}.s h2{font-size:24px}.lead{font-size:16px}
+  .g2,.g3,.g4,.g64,.toc,.steps{grid-template-columns:1fr;gap:18px}
+  .steps div{padding-right:0}
+  .bars .r{grid-template-columns:1fr 70px}.bars .bar{display:none}
+  table{font-size:13px;display:block;overflow-x:auto}
+  .kpi b{font-size:34px}.quote{font-size:19px}
+  .s.part .big{font-size:80px}
+  .fit img{height:auto}
+  #ui .desk{display:none}
+  #ui{background:rgba(255,255,255,.95);border-top:1px solid var(--line)}
+  body{padding-bottom:56px}
+}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff}
+  #stage{position:static;display:block}#deck{transform:none!important;width:1280px;height:auto}
+  .s{position:relative;display:flex!important;width:1280px;height:720px;box-shadow:none;break-after:page}
+  #ui,#prog,#ov,#lb{display:none!important}
+}
+
+.s.dark .kpi{border-color:rgba(255,255,255,.22)}.s.dark .kpi b{color:#7fd6a6}.s.dark .kpi span{color:#a9c9b7}
+.s.dark .steps{border-color:rgba(255,255,255,.35)}.s.dark .steps b{color:#7fd6a6}.s.dark .steps div{color:#cfe3d7}
+.s.dark>h2{font-size:46px;line-height:1.06;margin-top:24px}@media (max-width:820px){.s.dark>h2{font-size:28px}}
+.s.dark .back{color:#8fb5a0;font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="stage"><div id="deck">
+<section class="s dark" data-t="1000% Ads · Resumen">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Fundador: producto y growth · Perú, 2026</span></div>
+  <h2>Un David contra Goliat: la plataforma se usó; lo que no logré fue <em>pagar su crecimiento</em>.</h2>
+  <p class="lead">1000% Ads fue mi propio producto: una plataforma peruana para encontrar los anuncios que están funcionando en cada rubro y convertirlos en un plan de campaña con IA. Hice investigación, producto, marca, gamificación, contenido, adquisición, medición, cobros y operación.</p>
+  <div class="body g4" style="align-content:end">
+    <div class="kpi"><b>1.7 min</b><span>mediana desde el registro hasta la primera búsqueda; 15 de 19 buscaron en menos de 5 minutos</span></div>
+    <div class="kpi"><b>~30</b><span>personas usaron la plataforma en 33 días: unas 50 búsquedas con IA, 22 planes de campaña y 33 anuncios guardados</span></div>
+    <div class="kpi"><b>US$ 3.68</b><span>costó la IA de 3,066 llamadas: el producto era barato de operar</span></div>
+    <div class="kpi"><b>3</b><span>cuentas Pro cobradas por Yape; al pausar devolví el dinero</span></div>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · De dónde nace">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>De dónde nace</span></div>
+  <h2>Empezó como una tienda de cursos que no vendió. La plataforma nació de <em>observar comunidades</em>.</h2>
+  <p class="lead">Entre septiembre y octubre de 2026 apoyé en estrategia a Apunta la Placa (caso propio 02). Con esos aprendizajes convertí 1000% Ads en una plataforma, y antes miré dónde se juntaba mi público.</p>
+  <div class="body">
+  <table>
+    <tr><th style="width:21%">Referencia</th><th>Qué observé</th><th style="width:30%">Qué tomé</th></tr>
+    <tr><td>Apunta la Placa</td><td>Comunidad tipo Skool dentro del producto, 10 niveles con ranking, cursos y cobro manual por WhatsApp con Yape.</td><td>Registro gratis, cobro local y gamificación.</td></tr>
+    <tr><td>Comunidades en Skool</td><td>Comunidades gratuitas de copywriting y Meta Ads con miles de miembros (una colombiana pasa los 20 mil creadores).</td><td>Hay demanda por aprender y por pertenecer.</td></tr>
+    <tr><td>Grupos de Facebook</td><td>Emprendedores y anunciantes preguntando cada día por qué no les funcionan sus anuncios.</td><td>El dolor y su lenguaje.</td></tr>
+    <tr><td>Duolingo</td><td>Lecciones cortas, retos, vidas, XP y rachas para volver todos los días.</td><td>El formato de aprendizaje.</td></tr>
+  </table>
+  <div class="callout">El interés y la preocupación ya existían. La pregunta de growth era <b>cómo adquirir a esa gente y llevarla a pagar</b>.</div>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · David contra Goliat">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>David contra Goliat</span></div>
+  <h2>Sabía que el terreno era de gigantes.</h2>
+  <div class="body g2" style="margin-top:14px">
+    <div class="col"><b class="n">Goliat</b>
+      <ul><li>Herramientas globales como Foreplay, con equipo, capital y años de producto.</li>
+      <li>La Biblioteca de Anuncios de Meta, que es gratis.</li>
+      <li>Los gurús que venden cursos de Meta Ads con presupuestos grandes de pauta.</li></ul></div>
+    <div class="col"><b class="n">David</b>
+      <ul><li>Una persona y un presupuesto mínimo.</li>
+      <li>Cuatro ventajas que los grandes no cuidan: <b>Perú, español neutro, cobro con Yape o por WhatsApp y precio en soles</b>.</li>
+      <li>Product owner y equipo de growth a la vez, con Scrum en Notion y sprints semanales.</li></ul></div>
+  </div>
+  <div class="g3" style="margin-top:auto">
+    <div class="kpi"><b>434</b><span>commits entre el 14 de octubre y el 23 de noviembre</span></div>
+    <div class="kpi"><b>100</b><span>migraciones de base de datos y 8 funciones de servidor, construido con IA (Claude Code) sobre Vercel, Supabase y n8n</span></div>
+    <div class="kpi"><b>0</b><span>compras en dos semanas de la tienda de cursos en Hotmart: el pequeño anunciante no quería teoría, quería saber qué anuncio hacer mañana</span></div>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · Investigar antes de construir">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Investigación</span></div>
+  <h2>Unas 20 investigaciones antes de construir. Estas cambiaron el producto:</h2>
+  <div class="body">
+  <table>
+    <tr><th style="width:23%">Investigación</th><th>Qué encontré</th><th style="width:34%">Qué cambió</th></tr>
+    <tr><td>Anuncios de cursos en Perú</td><td>El 35&nbsp;% habla de «Meta cambió» y solo el 3&nbsp;% del mensaje; el 74&nbsp;% de los estáticos pasa los 30 días.</td><td>Posicionarme en lo que funciona, no en la teoría.</td></tr>
+    <tr><td>Voz del público en YouTube</td><td>1,521 comentarios para sacar los dolores con las palabras del cliente.</td><td>Copys y onboarding en su lenguaje.</td></tr>
+    <tr><td>Foreplay y ViralSpy</td><td>Ingeniería inversa de biblioteca, briefs y el menú Descubrir / Crear / Seguir.</td><td>La estructura de la plataforma y 73 formatos de anuncio.</td></tr>
+    <tr><td>Puntaje de anuncios</td><td>Sin la cuenta del anunciante no hay métricas de Meta.</td><td>Un puntaje público propio.</td></tr>
+    <tr><td>Psicología y oferta</td><td>ICP, niveles de conciencia, mensaje madre, Hormozi y Porter.</td><td>Planes por funciones y ofertas en el momento de valor.</td></tr>
+    <tr><td>Mercado LATAM</td><td>La palabra clave madre es «biblioteca de anuncios».</td><td>Colombia como siguiente mercado.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · El producto">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>El producto</span></div>
+  <h2>Descubrir, analizar, crear y seguir a la competencia.</h2>
+  <div class="body g64" style="margin-top:6px">
+    <figure><img src="img/g-buscador-res.jpg" alt="Buscador IA"><figcaption><b>Buscador IA.</b> La persona escribe qué vende, aprueba las búsquedas que propone la IA y recibe los anuncios peruanos que más tiempo llevan activos, con puntaje de 0 a 100 y un plan de acción.</figcaption></figure>
+    <div>
+      <table>
+        <tr><td style="width:28%">Descubrir</td><td>Buscador IA en 4 capas, Nichos ganadores, 73 formatos en 12 familias y un censo de 100 marcas (2,443 anuncios).</td></tr>
+        <tr><td>Analizar</td><td>Puntaje propio, 355 transcripciones de video y análisis de gancho, desarrollo, valor y llamada a la acción.</td></tr>
+        <tr><td>Crear</td><td>Briefs con entrevista de Mil, modo réplica y «Arma tu anuncio en 3 preguntas».</td></tr>
+        <tr><td>Seguir</td><td>Monitor de la competencia y CRM de anuncios.</td></tr>
+        <tr><td>Integrar</td><td>Extensión de Chrome y un conector para usar la plataforma desde Claude o ChatGPT.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · Galería">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Capturas reales de la plataforma</span></div>
+  <h2>Así se veía por dentro.</h2>
+  <div class="body g3" style="grid-template-rows:1fr 1fr;row-gap:20px">
+    <figure><img src="img/g-nichos.jpg" alt=""><figcaption>Nichos ganadores: top 50 por rubro.</figcaption></figure>
+    <figure><img src="img/b-brief.jpg" alt=""><figcaption>Brief con Mil: plan de campaña, mensaje y creativos.</figcaption></figure>
+    <figure><img src="img/a-monitor.jpg" alt=""><figcaption>Monitor: qué lanzó, qué sostuvo y qué apagó la competencia.</figcaption></figure>
+    <figure><img src="img/b-descubrir.jpg" alt=""><figcaption>12 estructuras virales con ejemplos reales de Perú.</figcaption></figure>
+    <figure><img src="img/b-mimarca.jpg" alt=""><figcaption>Mi marca: la IA lee la web o un PDF y arma la ficha.</figcaption></figure>
+    <figure><img src="img/g-comunidad.jpg" alt=""><figcaption>Comunidad: lo que guardan todos, por formato y nivel.</figcaption></figure>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · Automatizaciones y algoritmos">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Automatizaciones y algoritmos</span></div>
+  <h2>Para que una sola persona pudiera operarlo, la plataforma trabajaba sola.</h2>
+  <div class="body g3" style="row-gap:22px;margin-top:8px">
+    <div class="col"><b class="n">Cosecha semanal</b>Cada lunes a la 1 a.&nbsp;m. traía anuncios activos de Perú por rubro y de las 50 marcas con más anuncios. Se juntaron <b>20,742 anuncios de 6,957 páginas en 25 rubros</b>.</div>
+    <div class="col"><b class="n">Puntaje de 0 a 100</b>Con señales públicas: 50 puntos por días activo, 30 por número de versiones y 20 por su puesto en la marca. Salían 500 destacados por semana, con topes por rubro y por página.</div>
+    <div class="col"><b class="n">Puesto del anuncio</b>Historial de 60 días del puesto de cada anuncio en su marca: «Sube», «Fijo arriba» o «Cae».</div>
+    <div class="col"><b class="n">IA con aprobación</b>La IA proponía las búsquedas y la persona las aprobaba antes de gastar. Transcribía videos y armaba el brief con anuncios reales del rubro.</div>
+    <div class="col"><b class="n">Cobro y seguimiento</b>Pedido → WhatsApp con el monto → captura del Yape → confirmación en el CRM → acceso. Recordatorios con n8n y correo.</div>
+    <div class="col"><b class="n">Operación</b>Alertas por Telegram, 24 incidencias analizadas con cinco porqués, respaldo diario y Scrum en Notion.</div>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · La plataforma se usaba">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Uso real · CRM interno</span></div>
+  <h2>La plataforma se usaba, pero el uso era <em>corto</em>.</h2>
+  <p class="lead">Entre el 20 de octubre y el 22 de noviembre, sin contar mi cuenta. Usos muy distintos: zapatillas, cargadores, clases de boxeo, asesoría legal, alojamiento, educación y cripto.</p>
+  <div class="body bars">
+    <div class="r"><span>Contactos en el CRM</span><span class="bar"><i style="width:100%"></i></span><span class="v">36</span></div>
+    <div class="r"><span>Pruebas de 7 días activadas</span><span class="bar"><i style="width:86%"></i></span><span class="v">31</span></div>
+    <div class="r"><span>Personas que entraron a la plataforma</span><span class="bar"><i style="width:83%"></i></span><span class="v">~30</span></div>
+    <div class="r"><span>Hicieron búsquedas con IA (~50 en total)</span><span class="bar"><i style="width:56%"></i></span><span class="v">~20</span></div>
+    <div class="r"><span>Generaron planes de campaña (22 en total)</span><span class="bar"><i style="width:25%"></i></span><span class="v">9</span></div>
+    <div class="r"><span>Volvieron otro día</span><span class="bar"><i style="width:19%"></i></span><span class="v">7</span></div>
+  </div>
+  <p class="note" style="margin-top:14px">La mayoría hizo una o dos búsquedas el primer día y no regresó. Con este volumen, seguí a cada persona una por una en el CRM.</p>
+</section>
+
+<section class="s" data-t="1000% Ads · Gamificación">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Gamificación y aprendizaje</span></div>
+  <h2>La apuesta más importante: el Duolingo de los anuncios.</h2>
+  <div class="body g64">
+    <div>
+      <p>Quería que la gente se retara a sí misma para mejorar sus anuncios y que volviera por eso. De Apunta la Placa tomé los niveles y el ranking; de Duolingo, el formato.</p>
+      <ul>
+        <li><b>Aprende:</b> 3 niveles por 3 ejes, 79 lecciones y unos 800 pasos interactivos de 13 tipos. Cada unidad cerraba con un «jefe» de tres vidas, XP y un banco de 224 retos.</li>
+        <li><b>El juego del 1000%:</b> cada acción que acercaba a vender sumaba porcentaje, con ramas, llaves y premios en 3D.</li>
+        <li><b>Programas y kits:</b> dos programas de 14 módulos y 9 kits. El curso suelto no vendía; dentro del plan Pro daba una razón para pagar.</li>
+      </ul>
+    </div>
+    <figure><img src="img/juego.jpg" alt=""><figcaption>Piezas 3D del juego: monedas, cofre, llave, trofeo y Mil.</figcaption></figure>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · Nos chocamos muy rápido">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Gamificación y aprendizaje</span></div>
+  <h2>Y nos chocamos muy rápido.</h2>
+  <div class="body g2" style="margin-top:8px">
+    <div>
+      <div class="kpi" style="border:0;padding:0"><b style="font-size:110px">1</b><span style="font-size:17px">diagnóstico y <b>una sola lección completada</b> en todo el periodo. Construí 79 lecciones para un público que todavía no había vuelto ni una segunda vez.</span></div>
+    </div>
+    <div>
+      <div class="col" style="margin-bottom:16px"><b class="n">Por qué</b>La gente llegaba con un trabajo urgente («qué anuncio hago mañana»), no con ganas de estudiar. Duolingo funciona porque ya tiene el hábito y una base enorme: el aprendizaje retiene a quien ya volvió, pero no hace que alguien vuelva.</div>
+      <div class="col" style="margin-bottom:16px"><b class="n">Lo que sí funcionó</b>Mil y el tono de juego en la adquisición: el anuncio con Mil tuvo 2.5&nbsp;% de CTR y registros a <b>US$&nbsp;0.85</b>, frente a US$&nbsp;3.3 o más de los demás.</div>
+      <div class="col"><b class="n">Lo que haría distinto</b>Poner el reto dentro del trabajo urgente (una misión de 3 minutos sobre el anuncio que acaba de buscar) y medir primero si trae a la gente de vuelta.</div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · Marca y Mil">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Marca y personaje</span></div>
+  <h2>Mil: una cara cercana frente a herramientas frías en inglés.</h2>
+  <div class="body g2">
+    <div>
+      <p>La marca pasó por tres versiones en un mes; la v3 se cerró el 20 de octubre con un manual de 14 páginas y tokens de diseño. Sobre esa base desarrollé a Mil, un personaje 3D con voz y música originales.</p>
+      <ul>
+        <li><b>Bajar el miedo:</b> el pequeño anunciante siente que Meta Ads es complicado y caro. Un personaje que «busca por ti» acerca la herramienta.</li>
+        <li><b>Una sola cara en todo el recorrido:</b> anuncios, orgánico, primera búsqueda, esperas, correos, videos de bienvenida y el juego.</li>
+      </ul>
+    </div>
+    <div>
+      <figure style="margin-bottom:14px"><img src="img/bienvenida-pro.jpg" alt=""><figcaption>Video de bienvenida por plan, con la voz de Mil.</figcaption></figure>
+      <figure style="max-width:62%"><img src="img/correo-hero.jpg" alt=""><figcaption>Mil en los correos: pedido abierto.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · Motor de adquisición">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Adquisición</span></div>
+  <h2>Probé todos los canales a mi alcance, con muy poco presupuesto.</h2>
+  <div class="body">
+  <table>
+    <tr><th style="width:13%">Canal</th><th>Qué hice</th><th style="width:36%">Resultado</th></tr>
+    <tr><td>Meta Ads</td><td>Más de 23 anuncios finales (avatar, sin cara, demo, UGC, motion y VSL), con reglas automáticas de apagado.</td><td>Registro a US$&nbsp;2.26 (el mejor, US$&nbsp;0.85). El video de dolor retuvo el doble que el de herramienta (43&nbsp;% contra 22&nbsp;%).</td></tr>
+    <tr><td>Orgánico</td><td>Serie «Marketing en dos minutos» (45 episodios), 7 sketches y explicadores.</td><td>De 172 a 656 vistas por pieza en TikTok. Crecía, pero lento.</td></tr>
+    <tr><td>SEO y blog</td><td>Unos 120 artículos, auditoría con 441 palabras clave y rutina diaria.</td><td>De 1 a 71 clics y de 91 a 7,860 impresiones en 28 días.</td></tr>
+    <tr><td>Correo</td><td>Newsletter, 13 plantillas en 5 secuencias y prospección en frío con prueba A/B.</td><td>Frío: 147 de 155 entregados, sin respuestas. Sin marca conocida, el frío no abre puertas.</td></tr>
+    <tr><td>Alianzas</td><td>Derivación recíproca con un estudio jurídico, con códigos de regalo.</td><td>Lista para lanzar; quedó pendiente al pausar.</td></tr>
+    <tr><td>Producto</td><td>Oferta de fundador, oferta de 24 horas, popup tras la primera generación con IA y registro con Google.</td><td>Landing corta: 26&nbsp;% interactúa y 13&nbsp;% se registra.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · El último intento">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>El último intento · 14 de noviembre</span></div>
+  <h2>Un formulario con lógica condicional que <em>califica y cobra</em>.</h2>
+  <p class="lead">Una misión con Mil, como variante B frente a la landing corta, para llevar a la persona directo al pago sin pasar por el portal vacío.</p>
+  <div class="steps">
+    <div><b>1 · Calificar</b>Seis preguntas (perfil, meta, dónde vende, inversión, freno y producto). Cada respuesta cambia lo que sigue.</div>
+    <div><b>2 · Mostrar valor</b>Tres anuncios reales de su rubro y un juego de «¿funciona o no?».</div>
+    <div><b>3 · Cofre</b>Con el correo, un plan de campaña hecho por la IA, visible en parte.</div>
+    <div><b>4 · Pagar</b>Nombre, WhatsApp y prueba de 3 días con tarjeta guardada; el cobro llegaba el día 4.</div>
+  </div>
+  <div class="g2" style="margin-top:auto">
+    <div class="callout"><b>Qué pasó:</b> en nueve días, una persona completó el formulario y nadie guardó su tarjeta. El volumen no alcanzó para comparar.</div>
+    <div class="callout"><b>Qué aprendí:</b> pedir la tarjeta antes de vivir el producto es una barrera alta en Perú, donde muchos pagan con Yape. Probaría el pago por Yape al final de la prueba, con unas 200 visitas por variante.</div>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · Medición y monetización">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Medición y monetización</span></div>
+  <h2>Medí de punta a punta y cambié la oferta seis veces en un mes.</h2>
+  <div class="body g64">
+    <table>
+      <tr><th style="width:15%">Fecha</th><th>Qué cambié</th><th style="width:44%">Qué pasó</th></tr>
+      <tr><td>20 oct</td><td>Plan gratis + Pro S/&nbsp;29</td><td>Entraba gente, pero el valor no era claro.</td></tr>
+      <tr><td>21 oct</td><td>Créditos por semana</td><td>No se entendían y nadie compró.</td></tr>
+      <tr><td>25 oct</td><td>Básico S/&nbsp;34, Pro S/&nbsp;79, Agencia S/&nbsp;199</td><td>Planes por funciones.</td></tr>
+      <tr><td>4 nov</td><td>Prueba de 7 días sin tarjeta, con correos y WhatsApp</td><td>15 pruebas nuevas.</td></tr>
+      <tr><td>14 nov</td><td>Prueba de 3 días con tarjeta</td><td>Problemas con la tarjeta: algunos no pudieron pagar.</td></tr>
+      <tr><td>Nov</td><td>Cobro por Yape</td><td>Tres cuentas Pro; al pausar devolví el dinero.</td></tr>
+    </table>
+    <div>
+      <h3>Medición</h3>
+      <ul>
+        <li>Eventos en la base, GA4, píxel y API de Conversiones, con el ID del anuncio guardado en cada registro.</li>
+        <li>Un tablero propio que juntaba Meta, GA4 y la base.</li>
+        <li>La auditoría del 2 de noviembre: 15 registros, 53&nbsp;% buscó, 13&nbsp;% volvió, 4 intentaron pagar y 0 pagaron. Encontré y corregí fallas que frenaban el cobro.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · Por qué lo pausé">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Decisión · 23 de noviembre</span></div>
+  <h2>Por qué lo pausé.</h2>
+  <div class="body g3" style="row-gap:22px">
+    <div class="col"><b class="n">Adquisición cara</b>Entre US$&nbsp;1 y US$&nbsp;2.26 por registro y unos US$&nbsp;15 por usuario activo. Con freemium y activación por correo y WhatsApp esperaba que fuera mucho más barato.</div>
+    <div class="col"><b class="n">Faltaba comunicación</b>El producto necesitaba mucho más contenido para explicarse. Al costearlo, la inversión era alta, y yo solo no podía cubrir contenido, producto y soporte a la vez.</div>
+    <div class="col"><b class="n">Tiempo y caja</b>El punto de equilibrio pedía unos 27 clientes, que con US$&nbsp;10 diarios de pauta llegaban hacia el quinto mes.</div>
+    <div class="col"><b class="n">Demasiados frentes</b>Construí más de lo que pude distribuir. Contra Goliat, David necesitaba foco. Ese fue mi error estratégico.</div>
+    <div class="col"><b class="n">Riesgos técnicos</b>Cuellos de botella desde unas 10 personas a la vez y problemas de seguridad por resolver. Por eso devolví los tres pagos.</div>
+    <div class="col"><b class="n">Categoría nueva</b>Apunta la Placa vendía algo que la gente ya buscaba. 1000% Ads tenía que educar al mercado primero, y esa penetración cuesta comunicación y caja que yo no tenía. En pausa desde el 23 de noviembre, con todo respaldado.</div>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · Qué mejoraría y qué aprendí">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Aprendizajes</span></div>
+  <h2>Qué mejoraría y qué aprendí.</h2>
+  <div class="body g64">
+    <table>
+      <tr><th>Lo que pasó</th><th>Lo que haría ahora</th></tr>
+      <tr><td>Muchas funciones a la vez</td><td>Lanzar con el buscador y el brief, y poner el esfuerzo en canales y contenido.</td></tr>
+      <tr><td>79 lecciones sin retención previa</td><td>Un reto corto dentro del trabajo urgente, medido por regreso al día 7.</td></tr>
+      <tr><td>Costo por registro como meta</td><td>Costo por usuario que vuelve como métrica principal.</td></tr>
+      <tr><td>Tarjeta antes del valor</td><td>Pago local (Yape) al final de la prueba.</td></tr>
+      <tr><td>Contenido de una sola persona</td><td>Un sistema de contenido con creadores, medido por registros que vuelven.</td></tr>
+    </table>
+    <ul>
+      <li><b>Activación no es retención.</b> Llegar al valor en 1.7 minutos no sirvió sin un motivo para volver.</li>
+      <li><b>La gamificación amplifica un hábito;</b> no lo crea.</li>
+      <li><b>El interés no es adquisición.</b> Convertirlo pide distribución, contenido y caja.</li>
+      <li><b>El momento de valor es el de cobrar,</b> con el medio de pago que la gente ya usa.</li>
+      <li><b>Saber parar</b> con todo respaldado es una decisión de negocio.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" data-t="1000% Ads · Qué llevo a trii">
+  <div class="top"><span>Caso propio 01 · 1000% Ads</span><span>Puente a trii</span></div>
+  <h2>trii ya tiene, a escala, mucho de lo que yo probé en pequeño.</h2>
+  <p class="lead">Mi aporte es saber qué se rompe en cada pieza y cómo medirla.</p>
+  <div class="body">
+  <table>
+    <tr><th style="width:30%">Lo que probé</th><th style="width:28%">Lo que trii ya tiene</th><th>Lo que haría en trii</th></tr>
+    <tr><td>Primera búsqueda en 1.7 min, pero sin regreso</td><td>Cuentas abiertas que no invierten</td><td>Medir aprobado → primer depósito → primera orden por cohortes y atacar la mayor fuga.</td></tr>
+    <tr><td>Aprende estilo Duolingo y el juego del 1000%</td><td>Blog Aprende, talleres, Semana del Emisor</td><td>Una ruta corta de «mi primera inversión» dentro de la app, sin promesas de rentabilidad.</td></tr>
+    <tr><td>Conector para usar la plataforma desde Claude o ChatGPT</td><td>MCP de trii para invertir conversando con la IA</td><td>Medir y comunicar ese canal nuevo: quién lo usa y si invierte más.</td></tr>
+    <tr><td>Oferta tras la primera generación con IA</td><td>triipro</td><td>triipro ofrecido en el momento de valor, como la segunda orden.</td></tr>
+    <tr><td>Mil como cara en anuncios, producto y correo</td><td>Creadores e influencers</td><td>Que lo que promete el creador sea lo que la persona ve al abrir la app.</td></tr>
+  </table>
+  </div>
+</section>
+<section class="s dark" data-t="Fuentes">
+  <div class="top"><span>Caso propio · 1000% Ads</span><span class="by">Juan Miguel · Growth Analyst – Perú</span></div>
+  <h2 style="color:#fff;margin-top:30px">Gracias.</h2>
+  <p class="note" style="color:#a9c9b7;margin-top:auto;font-size:13px;line-height:1.55"><b style="color:#cfe3d7">Fuentes.</b> Repositorio y respaldo de la base de datos y del CRM de 1000% Ads al 23-nov-2026 (cifras agregadas, sin datos personales ni la cuenta del fundador), auditoría del embudo (2-nov), auditoría de costos (7-nov), informes SEO (2 y 11-nov) y campañas de Meta (oct–nov 2026). Capturas reales de la plataforma con una cuenta de demostración.</p>
+</section>
+</div></div>
+<div id="ui">
+  <button id="prev" aria-label="Anterior">←</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Siguiente">→</button>
+  <span class="sp"></span>
+  <span class="hint desk">Flechas o espacio para avanzar</span>
+  <button id="ovb">Índice</button>
+  <button class="desk" onclick="window.print()">PDF</button>
+</div>
+<div id="ov"></div>
+<div id="lb"><img alt=""></div>
+
+<script>
+const S=[...document.querySelectorAll('.s')],deck=document.getElementById('deck');
+let i=0;const mob=()=>matchMedia('(max-width:820px)').matches;
+function fit(){if(mob()){deck.style.transform='';return;}const k=Math.min((innerWidth-40)/1280,(innerHeight-70)/720);deck.style.transform=`scale(${k})`;}
+function show(n,push){
+  i=Math.max(0,Math.min(S.length-1,n));
+  if(mob()){S[i].scrollIntoView();}else{S.forEach((s,j)=>s.classList.toggle('on',j===i));}
+  document.getElementById('count').textContent=`${i+1} / ${S.length}`;
+  document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';
+  if(push!==false)history.replaceState(null,'','#'+(i+1));
+}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+addEventListener('keydown',e=>{
+  if(document.getElementById('lb').classList.contains('on')||document.getElementById('ov').classList.contains('on')){if(e.key==='Escape'){lbClose();ovClose();}return;}
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1);}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1);}
+  if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1);
+  if(e.key==='i'||e.key==='o')ovOpen();
+});
+let tx=null;deck.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+deck.addEventListener('touchend',e=>{if(tx===null||mob())return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null;});
+/* índice */
+const ov=document.getElementById('ov');
+function ovOpen(){let h='<h4>'+document.title+'</h4><div class="grid">';S.forEach((s,j)=>{h+=`<button data-n="${j}" class="${j===i?'cur':''}"><i>${j+1}</i>${s.dataset.t.replace(/^[^·]*· /,'')}</button>`;});
+  ov.innerHTML=h+'</div>';ov.classList.add('on');ov.querySelectorAll('button').forEach(b=>b.onclick=()=>{ovClose();show(+b.dataset.n);});}
+function ovClose(){ov.classList.remove('on');}
+document.getElementById('ovb').onclick=()=>ov.classList.contains('on')?ovClose():ovOpen();
+ov.addEventListener('click',e=>{if(e.target===ov)ovClose();});
+/* imágenes */
+const lb=document.getElementById('lb');function lbClose(){lb.classList.remove('on');}
+document.addEventListener('click',e=>{const im=e.target.closest('figure img');if(im){lb.querySelector('img').src=im.src;lb.classList.add('on');}else if(e.target.closest('#lb'))lbClose();
+  const a=e.target.closest('.toc a');if(a){e.preventDefault();show(+a.getAttribute('href').slice(1)-1);}});
+/* móvil: contador según scroll */
+addEventListener('scroll',()=>{if(!mob())return;let n=0;S.forEach((s,j)=>{if(s.getBoundingClientRect().top<innerHeight*.4)n=j;});if(n!==i){i=n;document.getElementById('count').textContent=`${i+1} / ${S.length}`;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';}},{passive:true});
+addEventListener('resize',()=>{fit();show(i,false);});
+fit();show((parseInt(location.hash.slice(1))||1)-1,false);
+</script>
+</body>
+</html>

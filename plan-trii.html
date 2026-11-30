@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Planeación estratégica · trii Perú</title>
+<style>
+:root{--ink:#121614;--body:#2a302c;--muted:#68716b;--line:#d9dfdb;--hair:#e9eeea;--g900:#0b3b2a;--g700:#11633f;--g500:#1f9d5c;--g100:#e3f1e8;--g50:#f4faf6;--bg:#e9eeeb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--body);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+b,strong{color:var(--ink);font-weight:600}
+em{font-style:normal;color:var(--g700)}
+
+/* ---------- Escenario ---------- */
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.s{position:absolute;inset:0;background:#fff;padding:50px 72px 46px;display:none;flex-direction:column;box-shadow:0 10px 40px rgba(11,59,42,.12);font-size:16px;line-height:1.45;overflow:hidden}
+.s.on{display:flex}
+.top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:3px solid var(--g700);padding-top:8px;margin-bottom:26px;flex:none}
+.top span:first-child{color:var(--g700);font-weight:600}
+.s h2{font-size:34px;line-height:1.1;letter-spacing:-.02em;font-weight:500;color:var(--ink);margin:0 0 12px;max-width:1000px}
+.s h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin:0 0 8px;font-weight:600}
+.lead{font-size:19px;line-height:1.45;font-weight:300;color:var(--body);margin:0 0 22px;max-width:1000px}
+.s p{margin:0 0 10px}
+.s ul{margin:0;padding-left:18px}.s li{margin-bottom:7px}.s li::marker{color:var(--g500)}
+.body{flex:1;min-height:0}
+.note{font-size:12px;color:var(--muted)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.g64{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;align-items:start}
+.col{border-top:1px solid var(--ink);padding-top:12px}
+.col b.n{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin-bottom:6px}
+.kpi{border-top:1px solid var(--line);padding-top:12px}
+.kpi b{display:block;font-size:44px;font-weight:300;letter-spacing:-.03em;color:var(--g700);line-height:1}
+.kpi span{display:block;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.4}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px solid var(--ink);padding:6px 14px 6px 0}
+td{border-bottom:1px solid var(--hair);padding:8px 14px 8px 0;vertical-align:top}
+td:first-child{color:var(--ink);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;color:var(--g700);font-weight:600;white-space:nowrap}
+.callout{border-left:3px solid var(--g700);background:var(--g50);padding:14px 18px;font-size:17px;line-height:1.45;margin-top:18px}
+.quote{font-size:24px;line-height:1.35;font-weight:300;color:var(--g900);border-left:3px solid var(--g500);padding-left:18px;margin:0 0 22px}
+.quote small{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.steps div{padding:14px 18px 0 0;font-size:15px}
+.steps b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin-bottom:6px}
+.bars .r{display:grid;grid-template-columns:330px 1fr 86px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.bars .bar{height:12px;background:var(--g100)}.bars .bar i{display:block;height:100%;background:var(--g700)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+figure{margin:0}
+figure img{display:block;width:100%;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+.fit img{height:100%;object-fit:cover;object-position:top left}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);border:1px solid var(--g500);padding:2px 7px;margin-right:6px}
+
+/* Portada y separadores */
+.s.dark{background:var(--g900);color:#cfe3d7}
+.s.dark .top{border-color:var(--g500);color:#8fb5a0}.s.dark .top span:first-child{color:#7fd6a6}
+.s.dark h1,.s.dark h2,.s.dark b{color:#fff}.s.dark em{color:#7fd6a6}
+.s.dark .lead{color:#cfe3d7}
+.s h1{font-size:60px;line-height:1.02;letter-spacing:-.035em;font-weight:500;margin:40px 0 22px;max-width:1050px}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:auto;border-top:1px solid rgba(255,255,255,.25);padding-top:20px}
+.toc div{font-size:15px;line-height:1.6}
+.toc b.p{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7fd6a6;margin-bottom:8px}
+.toc a{color:#fff;text-decoration:none;display:block;font-size:19px;font-weight:300}
+.toc a i{font-style:normal;color:#7fd6a6;margin-right:10px;font-variant-numeric:tabular-nums}
+.toc a:hover{text-decoration:underline}
+.s.part{background:var(--g700);color:#e2f1e8}
+.s.part .top{border-color:#fff;color:#bfe0cc}.s.part .top span:first-child{color:#fff}
+.s.part h1{color:#fff}.s.part .lead{color:#e2f1e8;max-width:860px}
+.s.part .big{font-size:150px;font-weight:200;color:rgba(255,255,255,.35);line-height:1;letter-spacing:-.05em;margin-top:auto}
+
+/* Controles */
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 16px;z-index:10;font-size:13px;color:var(--muted)}
+#ui button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;cursor:pointer;border-radius:2px}
+#ui button:hover{border-color:var(--g700);color:var(--g700)}
+#ui .sp{flex:1}
+#count{font-variant-numeric:tabular-nums;min-width:60px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--g700);z-index:11;transition:width .2s}
+#ov{position:fixed;inset:0;background:rgba(233,238,235,.97);z-index:20;display:none;overflow:auto;padding:28px 20px 60px}
+#ov.on{display:block}
+#ov h4{max-width:1200px;margin:0 auto 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--g700)}
+#ov .grid{max-width:1200px;margin:0 auto 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#ov button{font:inherit;text-align:left;background:#fff;border:1px solid var(--line);padding:10px 12px;cursor:pointer;font-size:13px;color:var(--ink);line-height:1.35;min-height:64px}
+#ov button i{display:block;font-style:normal;color:var(--muted);font-size:11px;margin-bottom:4px}
+#ov button:hover,#ov button.cur{border-color:var(--g700)}
+#lb{position:fixed;inset:0;background:rgba(11,20,16,.92);display:none;align-items:center;justify-content:center;z-index:30;padding:24px;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:90vh}
+.hint{font-size:12px}
+
+/* ---------- Móvil: diapositivas en columna ---------- */
+@media (max-width:820px){
+  #stage{position:static;display:block}
+  #deck{width:auto;height:auto;transform:none!important}
+  .s{position:relative;display:flex;inset:auto;margin:0 0 10px;padding:22px 18px 26px;box-shadow:none;font-size:15px}
+  .top{margin-bottom:16px;font-size:10px}
+  .s h1{font-size:34px;margin:18px 0 14px}.s h2{font-size:24px}.lead{font-size:16px}
+  .g2,.g3,.g4,.g64,.toc,.steps{grid-template-columns:1fr;gap:18px}
+  .steps div{padding-right:0}
+  .bars .r{grid-template-columns:1fr 70px}.bars .bar{display:none}
+  table{font-size:13px;display:block;overflow-x:auto}
+  .kpi b{font-size:34px}.quote{font-size:19px}
+  .s.part .big{font-size:80px}
+  .fit img{height:auto}
+  #ui .desk{display:none}
+  #ui{background:rgba(255,255,255,.95);border-top:1px solid var(--line)}
+  body{padding-bottom:56px}
+}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff}
+  #stage{position:static;display:block}#deck{transform:none!important;width:1280px;height:auto}
+  .s{position:relative;display:flex!important;width:1280px;height:720px;box-shadow:none;break-after:page}
+  #ui,#prog,#ov,#lb{display:none!important}
+}
+
+.s.dark .kpi{border-color:rgba(255,255,255,.22)}.s.dark .kpi b{color:#7fd6a6}.s.dark .kpi span{color:#a9c9b7}
+.s.dark .steps{border-color:rgba(255,255,255,.35)}.s.dark .steps b{color:#7fd6a6}.s.dark .steps div{color:#cfe3d7}
+.s.dark>h2{font-size:46px;line-height:1.06;margin-top:24px}@media (max-width:820px){.s.dark>h2{font-size:28px}}
+.s.dark .back{color:#8fb5a0;font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="stage"><div id="deck">
+<section class="s dark" data-t="trii Perú · Objetivo">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Información pública al 30 de noviembre de 2026</span></div>
+  <h2>De 180 mil a 500 mil: que cada cuenta nueva llegue a <em>su primera inversión</em>.</h2>
+  <p class="lead">Lo que haría en mis primeros 90 días: aprender el mercado desde los datos y los usuarios, medir a los creadores por inversionistas y no por vistas, y preparar la llegada de acciones de EE.&nbsp;UU.</p>
+  <div class="body g4" style="align-content:end">
+    <div class="kpi"><b>180 mil</b><span>clientes en Perú, con meta de 500 mil en 18 meses (Gestión, oct-2026)</span></div>
+    <div class="kpi"><b>8 de 10</b><span>cuentas nuevas de personas en la Bolsa de Lima se abren con trii</span></div>
+    <div class="kpi"><b>95&nbsp;%</b><span>de las órdenes del día récord de la BVL (jun-2025) salió de trii, en un «Día trii»</span></div>
+    <div class="kpi"><b>&lt;&nbsp;30&nbsp;%</b><span>de los usuarios de trii son mujeres</span></div>
+  </div>
+</section>
+
+<section class="s" data-t="trii Perú · Mercado y competencia">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Mercado y competencia</span></div>
+  <h2>La puerta de entrada a la Bolsa de Lima para el inversionista nuevo.</h2>
+  <div class="body">
+  <table style="font-size:14px">
+    <tr><th style="width:9%"></th><th style="width:33%">Qué ofrece</th><th style="width:32%">Costo de entrada</th><th>Educación</th></tr>
+    <tr><td>trii</td><td>Más de 90 acciones locales e internacionales en la BVL, ETF y seis fondos Blum. Sin fracciones. EE.&nbsp;UU. directo en 2027.</td><td><b>Fondos Blum desde S/&nbsp;10 o US$&nbsp;10</b>, sin costo de compra. Acciones: S/&nbsp;12.5 hasta S/&nbsp;2,000 o US$&nbsp;3 hasta US$&nbsp;500. triipro baja 50&nbsp;%.</td><td>Blog Aprende, talleres, Semana del Emisor, sesiones triipro.</td></tr>
+    <tr><td>Hapi</td><td>Más de 12 mil acciones y ETF de EE.&nbsp;UU., fracciones y cripto. Sin BVL.</td><td>US$&nbsp;0.10–0.15 por orden, pero cobra por depositar soles.</td><td>Hapi Learning, más de 50 webinars.</td></tr>
+    <tr><td>XTB</td><td>Acciones y ETF globales, fracciones, CFD. Regulado fuera del Perú.</td><td>0&nbsp;% hasta 100 mil euros al mes.</td><td>Cuenta demo, webinars, cursos.</td></tr>
+    <tr><td>Lemon</td><td>Cripto desde S/&nbsp;1 y acciones de EE.&nbsp;UU. desde US$&nbsp;1. Paga con Yape y Plin.</td><td>Muy bajo.</td><td>Cursos en la app; alianzas con Coderhouse y Platzi.</td></tr>
+  </table>
+  <div class="g2" style="margin-top:14px;font-size:15px">
+    <p><b>Dónde gana:</b> única app para principiantes con acceso a la BVL, confianza regulatoria local (Kallpa SAB, supervisada por la SMV), depósitos gratis y una entrada barata con fondos desde S/&nbsp;10.</p>
+    <p><b>Dónde pierde:</b> en acciones con montos chicos (S/&nbsp;100 pagan S/&nbsp;12.5), en el catálogo de EE.&nbsp;UU. y en educación estructurada. <b>El riesgo nuevo es Lemon</b>, con 488 mil usuarios activos al mes en Perú.</p>
+  </div>
+  </div>
+</section>
+
+<section class="s" data-t="trii Perú · Lo que tomo de trii">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Principios del plan</span></div>
+  <h2>Lo que trii ya hace, y que tomo como principios del plan.</h2>
+  <p class="lead">El plan no parte de cero: se apoya en lo que trii ya construyó y comunica.</p>
+  <div class="body g3" style="row-gap:18px">
+    <div class="col"><b class="n">Quitar barreras</b>Fracciones, ETF más baratos y más acciones eran lo que más pedían, y eso definió el lanzamiento de EE.&nbsp;UU. en Colombia y Chile.</div>
+    <div class="col"><b class="n">Fechas que activan</b>El Día trii y la Semana del Emisor ya concentran órdenes: el día récord de la BVL (jun-2025) fue un Día trii.</div>
+    <div class="col"><b class="n">Más mujeres</b>«Invertimos Juntas» reunió a más de 3 mil mujeres en la región.</div>
+    <div class="col"><b class="n">Confianza regulada</b>Opera con Kallpa SAB, supervisada por la SMV, y comunica sin recomendaciones individuales ni promesas de rentabilidad.</div>
+    <div class="col"><b class="n">Invertir con IA</b>Un conector MCP para consultar el portafolio, revisar precios y preparar órdenes desde Claude, ChatGPT u otra IA.</div>
+    <div class="col"><b class="n">Perú aún está en la entrada</b>En Colombia ya habla de patrimonio y asesoría con IA; en Perú, de la Bolsa de Lima, dólares y lo que viene en 2027.</div>
+  </div>
+</section>
+
+<section class="s" data-t="trii Perú · El problema de growth">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Problema e hipótesis</span></div>
+  <h2>Llegar a 500 mil no depende solo de abrir cuentas, sino de que <em>las cuentas inviertan</em>.</h2>
+  <p class="lead">En julio de 2025, trii Perú tenía 190 mil cuentas abiertas y 70 mil clientes activos. Es el mismo patrón que viví en 1000% Ads: la adquisición funciona y el valor se pierde entre el registro y la primera acción.</p>
+  <div class="body">
+  <table>
+    <tr><td style="color:var(--g700);width:6%">H1</td><td>La mayor fuga está entre la cuenta aprobada y el primer depósito. La barrera no es el dinero (se puede empezar con S/&nbsp;10 en un fondo Blum), sino la duda sobre qué comprar primero: muchos no conocen esa puerta de entrada y asocian la Bolsa con montos grandes y comisiones.</td></tr>
+    <tr><td style="color:var(--g700)">H2</td><td>Quien llega por un creador activa más rápido si encuentra una ruta guiada y coherente con lo que el creador le prometió: misma acción, mismo lenguaje, mismo primer paso.</td></tr>
+    <tr><td style="color:var(--g700)">H3</td><td>Las fechas sin comisión (Día trii, Semana del Emisor) son el mejor momento para convertir cuentas dormidas en inversionistas.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section class="s" data-t="trii Perú · Por qué ahora">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Por qué ahora</span></div>
+  <h2>trii ya pagó lo más caro: <em>abrir el mercado</em>. Ahora toca que la gente se quede.</h2>
+  <div class="body g3" style="margin-top:14px">
+    <div class="col"><b class="n">1000% Ads</b>Una categoría nueva: antes de vender tenía que educar al mercado, y esa penetración cuesta comunicación y caja.</div>
+    <div class="col"><b class="n">Apunta la Placa</b>Vendía algo que la gente ya buscaba. Aun así, los usuarios querían algo más: aprender a vender más y encontrar nuevas oportunidades.</div>
+    <div class="col"><b class="n">trii</b>Ya hizo la inversión de abrir la Bolsa al inversionista nuevo: 8 de cada 10 cuentas nuevas de personas se abren con trii. El reto ahora es el valor percibido después de abrir la cuenta.</div>
+  </div>
+  <div class="callout" style="margin-top:auto">Lo que observé al unirme a comunidades de trii en WhatsApp: hay curiosidad por invertir, pero también gente que se va porque invertir se siente lento o tedioso. Es una observación inicial, no un dato medido.</div>
+</section>
+
+<section class="s" data-t="trii Perú · Suscripciones con premios">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Análisis · economía de beneficios</span></div>
+  <h2>En Perú, miles pagan cada mes por <em>valor percibido</em>, no por rentabilidad.</h2>
+  <div class="body">
+  <table style="font-size:13.5px">
+    <tr><th style="width:17%">Modelo</th><th style="width:22%">Precio</th><th>Qué recibe el suscriptor</th><th style="width:26%">Cómo adquiere</th></tr>
+    <tr><td>Phillip Chu Joy</td><td>S/&nbsp;8.50 al mes</td><td>Sorteos (unos 60 autos y 6 departamentos), más de 100 PS5, funciones de cine y contenido exclusivo.</td><td>Contenido de videojuegos y lives. Él dice que el alcance viene del contenido, no de los premios.</td></tr>
+    <tr><td>Jorge Luna · «No hay sin suerte»</td><td>S/&nbsp;8 al mes a S/&nbsp;60 al año</td><td>Sorteos, descuentos de aliados y renovación automática. Dos récords Guinness (dic-2025): 5,156 premios en un mes.</td><td>Lives con más de 14 mil personas en simultáneo.</td></tr>
+    <tr><td>Jockey Plaza · Yoki → AKITÁ</td><td>S/&nbsp;7.50 a S/&nbsp;17.50 al mes</td><td>Más de 60 beneficios del día a día (cine, combustible, comida) y sorteos semanales. Pasó de «sorteo» a «descuentos más sorteo».</td><td>Su base de clientes del centro comercial.</td></tr>
+    <tr><td>Alejandra Baigorria · «Agarra tu Gringa»</td><td>Sin precio oficial</td><td>Descuentos en sus marcas y un sorteo navideño con departamento y autos.</td><td>Canal de WhatsApp y lives en Facebook. Tuvo polémica pública.</td></tr>
+  </table>
+  <p class="note">Fuentes: Infobae (ago-2026 y feb-2026), Infomercado (jul-2023), La República (dic-2025 y mar-2026), Peru Retail (nov-2026), tugringa.com y jorgitoluna.com. Cifras tal como las publican esas fuentes.</p>
+  </div>
+</section>
+
+<section class="s" data-t="trii Perú · Por qué funcionan">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Análisis · economía de beneficios</span></div>
+  <h2>Por qué funcionan, y qué de eso le sirve a trii.</h2>
+  <div class="body g2">
+    <div>
+      <h3>Lo que la gente compra</h3>
+      <ul>
+        <li><b>Un valor percibido mucho mayor que el precio:</b> S/&nbsp;8 es un gasto hormiga.</li>
+        <li><b>Un ritual semanal:</b> el live es espectáculo y prueba de que los ganadores son reales.</li>
+        <li><b>Pertenencia</b> a la comunidad de alguien que admiran.</li>
+        <li><b>Beneficios tangibles</b> que «pagan» la cuota aunque no se gane.</li>
+        <li><b>Niveles:</b> subir de plan da más acceso.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>El problema que resuelve en trii</h3>
+      <p>Invertir da poco feedback. En el seguimiento de FINRA a quienes empezaron a invertir en 2020:</p>
+      <div class="g2" style="gap:18px">
+        <div class="kpi"><b>15.6&nbsp;%</b><span>no sabía si su cuenta seguía abierta</span></div>
+        <div class="kpi"><b>31&nbsp;%</b><span>retiró fondos, frente al 16.3&nbsp;% de los experimentados</span></div>
+      </div>
+      <p class="note" style="margin-top:10px">FINRA Foundation, «Where Are They Now?», marzo de 2023. No encontré datos públicos equivalentes para Perú.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-t="trii Perú · El punto medio">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Análisis · economía de beneficios</span></div>
+  <h2>El punto medio: ser parte de su <em>economía del día a día</em>, sin parecer una casa de apuestas.</h2>
+  <div class="body g2">
+    <div class="col"><b class="n">Lo que no haría</b>
+      <ul><li>Sorteos, ruletas u «oportunidades» atadas a depositar u operar.</li>
+      <li>Regalar dinero o acciones.</li>
+      <li>Premiar el número de operaciones: empuja a operar de más, el riesgo que advierte IOSCO sobre la gamificación.</li></ul></div>
+    <div class="col"><b class="n">Lo que sí haría</b>
+      <ul><li>Premiar hábitos sanos: aportar cada mes, diversificar y aprender.</li>
+      <li>Beneficios de consumo y experiencias con aliados, como hizo AKITÁ.</li>
+      <li>Comunidad y red de negocios para un usuario con cargo de jefatura que quiere emprender, aprender y hacer crecer su dinero.</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:12px">Antes de cualquier piloto: revisión legal frente a la Resolución SMV 011-2026 (sin garantías ni proyecciones de rentabilidad; incentivos como conflicto de interés) y a las reglas de publicidad de Indecopi. El marco de sorteos en Perú no está claro y no lo daría por resuelto.</p>
+</section>
+
+<section class="s" data-t="trii Perú · triipro como membresía">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Propuesta · economía de beneficios</span></div>
+  <h2>Propuesta: triipro como una <em>membresía</em>, no solo como descuento en comisiones.</h2>
+  <div class="body g4" style="font-size:14.5px">
+    <div class="col"><b class="n">Beneficios de vida</b>Sumar aliados de consumo, coworking y cursos al 50&nbsp;% de descuento en comisiones. Se ganan por permanencia y saldo, nunca por operar más.</div>
+    <div class="col"><b class="n">Hábitos con recompensa</b>Rachas de aporte mensual a un fondo Blum y diversificación (tres activos o más) que desbloquean experiencias: visitas a empresas listadas, masterclasses y encuentros.</div>
+    <div class="col"><b class="n">Red y comunidad</b>Círculos presenciales mensuales tipo «After Office», con acceso por nivel, e «Invertimos Juntas» como formato propio.</div>
+    <div class="col"><b class="n">Feedback visible</b>Un resumen mensual con lo aportado, los dividendos y lo aprendido, más un ritual semanal de contenido con creadores.</div>
+  </div>
+  <div class="g2" style="margin-top:auto">
+    <div class="callout"><b>Adquisición:</b> referidos entre miembros (cada uno invita a un colega), alianzas con empleadores, creadores y LinkedIn. Los beneficios dan algo que contar y compartir.</div>
+    <div class="callout"><b>Qué mediría:</b> adopción y churn de triipro, uso de beneficios, % con aporte recurrente, activos por cartera y retención a 90 y 180 días, con las operaciones por usuario como contramétrica.</div>
+  </div>
+</section>
+
+<section class="s" data-t="trii Perú · Plan de 90 días">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Plan de 90 días</span></div>
+  <h2>Plan de 90 días.</h2>
+  <div class="body g3" style="font-size:14.5px">
+    <div class="col"><b class="n">Días 1–30 · Aprender y medir</b>
+      <ul><li>Recorrer el journey como usuario nuevo: apertura, aprobación, depósito y primera orden, con tiempos.</li>
+      <li>Revisar eventos y rutas: dónde abandona la gente y qué falta medir.</li>
+      <li>Hablar con 15 usuarios en tres grupos y sacar las diez dudas más frecuentes.</li>
+      <li>Encontrar la métrica de activación por cohortes.</li>
+      <li>Auditar a los creadores por cuentas, depósitos y órdenes, no por vistas.</li></ul></div>
+    <div class="col"><b class="n">Días 31–60 · Creadores que activan</b>
+      <ul><li>Una landing por creador, con su cara y una sola ruta: «así hice mi primera inversión», con UTM y código propios.</li>
+      <li>Tres niveles: creadores grandes, micro-creadores peruanos de finanzas y usuarios reales.</li>
+      <li>Formatos como «mi primera compra en vivo» o «qué compré con mi gratificación», sin prometer rentabilidades.</li>
+      <li>Una línea con creadoras, conectada a «Invertimos Juntas».</li>
+      <li>Renovar a cada creador por costo por inversionista activado.</li></ul></div>
+    <div class="col"><b class="n">Días 61–90 · Activar en el momento justo</b>
+      <ul><li>Flujos por estado en Customer.io (aprobado sin depósito, depósito sin orden, primera orden y dormido), cada uno con grupo de control.</li>
+      <li>Un Día trii como prueba de reactivación de cuentas dormidas, medido contra un grupo sin invitación.</li>
+      <li>Preparar EE.&nbsp;UU. 2027: lista de espera, contenido previo y segmentos listos.</li>
+      <li>Diseñar con Legal un piloto de triipro como membresía con dos o tres aliados.</li></ul></div>
+  </div>
+</section>
+
+<section class="s" data-t="trii Perú · Experimentos priorizados">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Experimentos</span></div>
+  <h2>Experimentos priorizados.</h2>
+  <div class="body">
+  <table>
+    <tr><th>Experimento</th><th style="width:30%">Métrica principal</th><th style="width:7%">ICE</th></tr>
+    <tr><td>Ruta guiada post-aprobación: «tu primera inversión en 3 pasos», que empieza con un fondo Blum desde S/&nbsp;10 y luego lleva a la primera acción</td><td>% de aprobados que deposita en 7 días</td><td class="n">8.0</td></tr>
+    <tr><td>Landing por creador frente a la landing general, con el mismo tráfico</td><td>Costo por inversionista activado</td><td class="n">7.7</td></tr>
+    <tr><td>Recordatorio por estado (depósito sin orden) con las acciones más compradas por personas nuevas, sin recomendar</td><td>% de depósitos con orden en 14 días</td><td class="n">7.3</td></tr>
+    <tr><td>Día trii para cuentas dormidas, con grupo de control</td><td>Reactivación incremental</td><td class="n">7.0</td></tr>
+    <tr><td>Piloto de triipro como membresía (beneficios de aliados y racha de aporte mensual), frente a triipro actual</td><td>Churn de triipro y % con aporte recurrente</td><td class="n">6.7</td></tr>
+    <tr><td>Prueba de triipro en el momento de la segunda orden</td><td>% que pasa a triipro en 30 días</td><td class="n">6.3</td></tr>
+    <tr><td>Serie con creadoras para mujeres que empiezan</td><td>% de mujeres en cuentas activadas</td><td class="n">6.0</td></tr>
+  </table>
+  <p class="note">ICE = impacto, confianza y facilidad, de 1 a 10, en promedio. Es una priorización inicial para validar con los datos internos de trii.</p>
+  </div>
+</section>
+
+<section class="s" data-t="trii Perú · Cómo mediría el éxito">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Métricas</span></div>
+  <h2>Cómo mediría el éxito.</h2>
+  <div class="body g3" style="margin-top:20px">
+    <div class="col"><b class="n">North Star propuesta</b><span style="font-size:26px;font-weight:300;color:var(--ink);line-height:1.25;display:block">Inversionistas activos al mes en Perú</span><p class="note" style="margin-top:10px">Contramétrica: costo por inversionista activado.</p></div>
+    <div class="col"><b class="n">Métricas de entrada</b><ul><li>% de aprobados que deposita en 7 días.</li><li>% de depósitos con orden en 14 días.</li><li>% que vuelve a invertir a los 60 días.</li></ul></div>
+    <div class="col"><b class="n">Por canal y creador</b>Cuentas, depósitos y órdenes por cada fuente, gracias a UTM y códigos con dueño.</div>
+  </div>
+</section>
+
+<section class="s" data-t="trii Perú · Qué aporto y qué me falta">
+  <div class="top"><span>Plan estratégico · trii Perú</span><span>Encaje</span></div>
+  <h2>Qué aporto y qué me falta.</h2>
+  <div class="body">
+  <table>
+    <tr><th style="width:52%">Lo que traigo</th><th>Lo que aún me falta y cómo lo cubro</th></tr>
+    <tr><td style="font-weight:400"><b>Fintech peruana:</b> adquisición en Meta, TikTok y Google, embudo de activación, Mixpanel y UTM, y el módulo Invertir con trii como aliado.</td><td><b>Customer.io:</b> trabajé flujos por intención y migré el mailing a un sistema propio; la lógica de estados es la misma y la herramienta la aprendería en el primer mes.</td></tr>
+    <tr><td style="font-weight:400"><b>Construcción con IA:</b> landings, piezas y sistemas de contenido con Claude Code, y un conector para usar mi plataforma desde Claude o ChatGPT, la misma lógica del MCP de trii.</td><td><b>SQL y BigQuery:</b> mi análisis ha sido en Mixpanel, GA4 y hojas de cálculo. Es lo primero que reforzaría.</td></tr>
+    <tr><td style="font-weight:400"><b>Contenido:</b> dirección de piezas para anuncios, colaboraciones con creadores de finanzas y relación con aliados (bancos y fintech en Reevalúa).</td><td><b>Contenido frente a cámara:</b> tengo disposición para hacerlo cuando el equipo lo necesite.</td></tr>
+  </table>
+  </div>
+</section>
+<section class="s dark" data-t="Fuentes">
+  <div class="top"><span>Planeación estratégica · trii Perú</span><span class="by">Juan Miguel · Growth Analyst – Perú</span></div>
+  <h2 style="color:#fff;margin-top:30px">Gracias.</h2>
+  <p class="note" style="color:#a9c9b7;margin-top:auto;font-size:13px;line-height:1.55"><b style="color:#cfe3d7">Fuentes.</b> trii.pe (tarifas, fondos Blum, FAQ, MCP y triipro, revisados el 30-nov-2026), trii.co, Gestión (oct-2026, ene-2026, ene-2025), Forbes Chile (jul-2025), Valora Analitik (jun-2025), La República (ene-2025, oct-2026) y las páginas oficiales de Hapi, XTB y Lemon. Economía de beneficios: Infobae (ago-2026, feb-2026), Infomercado (jul-2023), La República (dic-2025, mar-2026), Peru Retail (nov-2026), jorgitoluna.com, tugringa.com, FINRA Foundation (mar-2023), IOSCO (may-2025), Resolución SMV 011-2026 e Indecopi (jun-2025). Las cifras de usuarios combinan cuentas abiertas y clientes activos según cada fuente.</p>
+</section>
+</div></div>
+<div id="ui">
+  <button id="prev" aria-label="Anterior">←</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Siguiente">→</button>
+  <span class="sp"></span>
+  <span class="hint desk">Flechas o espacio para avanzar</span>
+  <button id="ovb">Índice</button>
+  <button class="desk" onclick="window.print()">PDF</button>
+</div>
+<div id="ov"></div>
+<div id="lb"><img alt=""></div>
+
+<script>
+const S=[...document.querySelectorAll('.s')],deck=document.getElementById('deck');
+let i=0;const mob=()=>matchMedia('(max-width:820px)').matches;
+function fit(){if(mob()){deck.style.transform='';return;}const k=Math.min((innerWidth-40)/1280,(innerHeight-70)/720);deck.style.transform=`scale(${k})`;}
+function show(n,push){
+  i=Math.max(0,Math.min(S.length-1,n));
+  if(mob()){S[i].scrollIntoView();}else{S.forEach((s,j)=>s.classList.toggle('on',j===i));}
+  document.getElementById('count').textContent=`${i+1} / ${S.length}`;
+  document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';
+  if(push!==false)history.replaceState(null,'','#'+(i+1));
+}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+addEventListener('keydown',e=>{
+  if(document.getElementById('lb').classList.contains('on')||document.getElementById('ov').classList.contains('on')){if(e.key==='Escape'){lbClose();ovClose();}return;}
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1);}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1);}
+  if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1);
+  if(e.key==='i'||e.key==='o')ovOpen();
+});
+let tx=null;deck.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+deck.addEventListener('touchend',e=>{if(tx===null||mob())return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null;});
+/* índice */
+const ov=document.getElementById('ov');
+function ovOpen(){let h='<h4>'+document.title+'</h4><div class="grid">';S.forEach((s,j)=>{h+=`<button data-n="${j}" class="${j===i?'cur':''}"><i>${j+1}</i>${s.dataset.t.replace(/^[^·]*· /,'')}</button>`;});
+  ov.innerHTML=h+'</div>';ov.classList.add('on');ov.querySelectorAll('button').forEach(b=>b.onclick=()=>{ovClose();show(+b.dataset.n);});}
+function ovClose(){ov.classList.remove('on');}
+document.getElementById('ovb').onclick=()=>ov.classList.contains('on')?ovClose():ovOpen();
+ov.addEventListener('click',e=>{if(e.target===ov)ovClose();});
+/* imágenes */
+const lb=document.getElementById('lb');function lbClose(){lb.classList.remove('on');}
+document.addEventListener('click',e=>{const im=e.target.closest('figure img');if(im){lb.querySelector('img').src=im.src;lb.classList.add('on');}else if(e.target.closest('#lb'))lbClose();
+  const a=e.target.closest('.toc a');if(a){e.preventDefault();show(+a.getAttribute('href').slice(1)-1);}});
+/* móvil: contador según scroll */
+addEventListener('scroll',()=>{if(!mob())return;let n=0;S.forEach((s,j)=>{if(s.getBoundingClientRect().top<innerHeight*.4)n=j;});if(n!==i){i=n;document.getElementById('count').textContent=`${i+1} / ${S.length}`;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';}},{passive:true});
+addEventListener('resize',()=>{fit();show(i,false);});
+fit();show((parseInt(location.hash.slice(1))||1)-1,false);
+</script>
+</body>
+</html>
